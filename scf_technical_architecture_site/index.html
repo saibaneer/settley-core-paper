@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settley Stellar Technical Architecture</title>
+  <style>
+    :root {
+      --primary-dark: #272343;
+      --primary-darker: #211d38;
+      --primary-text: #1c1917;
+      --secondary-text: #44403c;
+      --muted-text: #a8a29e;
+      --border: #d6d3d1;
+      --surface: #f6f7f7;
+      --surface-warm: #f5f5f4;
+      --base: #ffffff;
+      --success: #84cc16;
+      --alert: #e11d48;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--surface);
+      color: var(--primary-text);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-darker), var(--primary-dark));
+      color: var(--base);
+      padding: 72px 24px 64px;
+    }
+
+    main, .inner {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      margin-bottom: 18px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(132, 204, 22, 0.14);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      max-width: 900px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    header p {
+      max-width: 760px;
+      margin-top: 24px;
+      color: rgba(255,255,255,0.78);
+      font-size: 20px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: rgba(255,255,255,0.92);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    nav .inner {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      align-items: center;
+      padding: 14px 0;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: var(--secondary-text);
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--primary-dark); }
+
+    main {
+      padding: 42px 0 80px;
+    }
+
+    section {
+      padding: 34px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+      font-size: 32px;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+
+    h3 {
+      margin-top: 28px;
+      margin-bottom: 8px;
+      color: var(--primary-text);
+      font-size: 22px;
+      line-height: 1.2;
+    }
+
+    p, li {
+      color: var(--secondary-text);
+      font-size: 17px;
+    }
+
+    ul, ol {
+      margin: 12px 0 0;
+      padding-left: 22px;
+    }
+
+    li + li { margin-top: 7px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .card {
+      min-height: 150px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--base);
+      box-shadow: 0 12px 36px rgba(39, 35, 67, 0.06);
+    }
+
+    .card strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--primary-text);
+      font-size: 18px;
+    }
+
+    .label {
+      display: inline-flex;
+      margin-bottom: 10px;
+      color: var(--muted-text);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--alert);
+      border-radius: 8px;
+      background: var(--base);
+    }
+
+    .success {
+      border-left-color: var(--success);
+    }
+
+    .two {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: var(--surface-warm);
+      color: var(--primary-dark);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+    }
+
+    footer {
+      padding: 30px 0 50px;
+      color: var(--muted-text);
+      font-size: 13px;
+    }
+
+    @media (max-width: 840px) {
+      .grid, .two { grid-template-columns: 1fr; }
+      header { padding-top: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <span class="eyebrow">Technical Architecture</span>
+      <h1>Settley Stellar-native conditional liquidity layer</h1>
+      <p>Architecture for the product to be added under the Stellar x CV Labs / SCF application: Soroban contracts, Stellar wallet integration, stablecoin settlement, compliance-gated asset flows, and an asset-specific liquidity vault.</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="inner">
+      <a href="#summary">Summary</a>
+      <a href="#current-state">Current state</a>
+      <a href="#integrations">Stellar integrations</a>
+      <a href="#components">Components</a>
+      <a href="#flow">Data flow</a>
+      <a href="#milestones">Milestones</a>
+      <a href="#security">Security</a>
+      <a href="#github">GitHub</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="summary">
+      <h2>1. Summary</h2>
+      <p>Settley is building conditional liquidity infrastructure for tokenized real-world assets, beginning with tokenized real estate. The proposed Stellar implementation adds the network-native product layer that does not exist today: Soroban contracts for asset records, compliance credentials, NAV updates, asset tokens, and property-specific liquidity vaults.</p>
+      <div class="callout success">
+        <p><strong>MVP wedge:</strong> discounted sell-to-vault exits for tokenized real-estate interests. Ownership-backed credit remains a future extension after NAV, compliance, vault settlement, and recovery flows are proven.</p>
+      </div>
+    </section>
+
+    <section id="current-state">
+      <h2>2. Current state</h2>
+      <p>Settley currently has product and research foundations, but has not yet deployed a Stellar-native protocol. The grant-funded work is the Stellar/Soroban build.</p>
+      <div class="grid">
+        <div class="card"><span class="label">Exists</span><strong>Product surfaces</strong><p>Marketplace, admin, owner intake, deed, portfolio, and application workflows in the public MonopolyDAO/Settley GitHub organization.</p></div>
+        <div class="card"><span class="label">Exists</span><strong>Protocol research</strong><p>Conditional liquidity paper, legal wrapper, economic model, risk matrix, and implementation roadmap.</p></div>
+        <div class="card"><span class="label">To build</span><strong>Stellar-native rails</strong><p>Soroban contracts, wallet integration, event indexing, admin controls, and stablecoin settlement flows.</p></div>
+      </div>
+    </section>
+
+    <section id="integrations">
+      <h2>3. Stellar integrations</h2>
+      <div class="grid">
+        <div class="card"><span class="label">Core</span><strong>Stellar Wallets Kit / Freighter</strong><p>Wallet connection, transaction signing, user onboarding, and testnet/mainnet interaction for investors, LPs, and admins.</p></div>
+        <div class="card"><span class="label">Core</span><strong>Soroban smart contracts</strong><p>Asset registry, compliance credentials, asset token, NAV oracle, and asset-specific liquidity vault.</p></div>
+        <div class="card"><span class="label">Core</span><strong>Stellar stablecoin settlement</strong><p>Subscriptions, distributions, vault payouts, and controlled test settlement flows.</p></div>
+      </div>
+      <div class="callout">
+        <p><strong>Scope control:</strong> Blend v2 and swap/routing integrations are stretch paths only. They are not required for the first sell-to-vault MVP and will not be used for speculative trading.</p>
+      </div>
+    </section>
+
+    <section id="components">
+      <h2>4. System components</h2>
+      <h3>4.1 Asset Registry Contract</h3>
+      <p>Registers each tokenized asset or asset cohort and stores asset ID, legal-wrapper hash, metadata hash, token reference, NAV oracle reference, vault reference, and lifecycle status.</p>
+
+      <h3>4.2 Compliance Credential Contract</h3>
+      <p>Gates regulated asset actions by wallet. Stores minimal eligibility state: KYC tier, jurisdiction, suitability/accreditation flag where applicable, sanctions status, credential expiry, and revocation status. KYC documents remain off-chain.</p>
+
+      <h3>4.3 Asset Token Contract</h3>
+      <p>Represents economic interests in a specific asset or property cohort. Supports compliant minting, credential-gated transfer, burn or escrow during exit/wind-down, and balance exposure for distribution and quote logic.</p>
+
+      <h3>4.4 NAV Oracle Contract</h3>
+      <p>Publishes stale-but-verifiable NAV and tracks update timestamp, authorized signer, ordinary update bounds, stale valuation flag, and emergency impairment state.</p>
+
+      <h3>4.5 Asset-Specific Liquidity Vault Contract</h3>
+      <p>Provides conditional exit liquidity for one asset or asset cohort. LPs deposit stablecoin capacity. Eligible holders request quotes. The vault checks credential, NAV, utilization, capacity, and state before settlement.</p>
+      <ul>
+        <li><strong>Quote:</strong> NAV minus base discount, utilization discount, and stale NAV discount.</li>
+        <li><strong>States:</strong> Normal, Stressed, Circuit Breaker, Paused, Wind-Down.</li>
+        <li><strong>Invariant:</strong> exit reverts when capacity or compliance conditions fail.</li>
+      </ul>
+
+      <h3>4.6 Admin Console Integration</h3>
+      <p>Connects existing Settley admin workflows to Stellar contract actions: asset creation, metadata updates, credential issuance/revocation, NAV updates, vault monitoring, pause controls, and event review.</p>
+
+      <h3>4.7 User Frontend Integration</h3>
+      <p>Gives investors and LPs a working Stellar UX: wallet connection, asset view, token balance, vault state, indicative exit quote, testnet exit request, and transaction history.</p>
+    </section>
+
+    <section id="flow">
+      <h2>5. Data flow</h2>
+      <ol>
+        <li>Admin creates an asset in Settley.</li>
+        <li>Asset Registry records the asset and metadata hash.</li>
+        <li>Eligible user receives a compliance credential.</li>
+        <li>User receives or purchases asset tokens in a controlled test flow.</li>
+        <li>NAV Oracle publishes verified NAV.</li>
+        <li>LP deposits stablecoin capacity into the asset vault.</li>
+        <li>Holder requests an exit quote.</li>
+        <li>Vault checks credential, NAV, utilization, reserve capacity, and vault state.</li>
+        <li>If valid, the holder transfers or burns asset tokens and receives stablecoin payout.</li>
+        <li>Contract events are indexed for user and admin dashboards.</li>
+      </ol>
+    </section>
+
+    <section id="milestones">
+      <h2>6. Four-month delivery milestones</h2>
+      <div class="grid">
+        <div class="card"><span class="label">Month 1</span><strong>Foundation</strong><p>Hiring, repo setup, Soroban skeletons, architecture finalization, wallet integration plan.</p></div>
+        <div class="card"><span class="label">Month 2</span><strong>Core contracts</strong><p>Asset registry, compliance credential, asset token, and NAV oracle deployed to testnet with tests.</p></div>
+        <div class="card"><span class="label">Month 3</span><strong>Vault flow</strong><p>Asset-specific vault, quote logic, exit execution, stablecoin test payout, admin and user frontend integration.</p></div>
+        <div class="card"><span class="label">Month 4</span><strong>Launch</strong><p>Mainnet or approved production-equivalent deployment, professional user testing, documentation, and audit handoff materials.</p></div>
+      </div>
+    </section>
+
+    <section id="security">
+      <h2>7. Security, compliance, and non-goals</h2>
+      <div class="grid two">
+        <div class="card">
+          <strong>Security and compliance assumptions</strong>
+          <ul>
+            <li>KYC documents remain off-chain.</li>
+            <li>On-chain credentials store minimal eligibility state.</li>
+            <li>Privileged operations use multi-sig or role-based controls.</li>
+            <li>Critical flows are covered by tests and audit handoff materials.</li>
+            <li>User disclosures state that liquidity is conditional and not guaranteed.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <strong>MVP non-goals</strong>
+          <ul>
+            <li>No public securities offering through the MVP.</li>
+            <li>No universal liquidity promise.</li>
+            <li>No live property title held on-chain.</li>
+            <li>No unrestricted secondary trading.</li>
+            <li>No use of SCF funds for marketing or promotion.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="github">
+      <h2>8. Relevant GitHub URL</h2>
+      <p>The current public GitHub organization is <a href="https://github.com/monopoly-dao">https://github.com/monopoly-dao</a>. Relevant current repositories include product surfaces such as <code>monopoly-dapp</code>, <code>settley-admin</code>, and <code>settley-owner</code>. Stellar/Soroban implementation work will be added under this organization or a dedicated Settley repository during the grant build.</p>
+    </section>
+
+    <footer>
+      Settley LLC, United States. Technical architecture prepared for Stellar x CV Labs / SCF application. Last updated June 2026.
+    </footer>
+  </main>
+</body>
+</html>
+

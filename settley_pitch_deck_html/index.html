@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settley Investor Deck</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck" aria-label="Settley investor pitch deck">
+    <section class="slide cover active" id="slide-1">
+      <div class="chrome">
+        <span>Settley</span>
+        <span>Investor deck</span>
+      </div>
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="eyebrow">Conditional liquidity infrastructure</p>
+          <h1>Tokenized property can't be sold or borrowed against.</h1>
+          <p class="lead">Settley is the exit &mdash; a funded vault behind every property, so owners borrow or sell onchain and capital earns real rent. Live on Base mainnet. First market: Kenyan diaspora real estate.</p>
+        </div>
+        <div class="balance-sheet" aria-label="Vault balance sheet diagram">
+          <div class="sheet-header">Asset-specific vault</div>
+          <div class="sheet-body">
+            <div class="sheet-side">
+              <span>Committed capital</span>
+              <strong>LP balance sheet</strong>
+            </div>
+            <div class="sheet-center">
+              <span>Availability</span>
+              <span>Lending</span>
+              <span>Acquisition</span>
+            </div>
+            <div class="sheet-side">
+              <span>Tokenized ownership</span>
+              <strong>Illiquid asset</strong>
+            </div>
+          </div>
+          <div class="sheet-footer">Real estate first. Asset-agnostic by design.</div>
+        </div>
+      </div>
+      <div class="footer-note">Draft for investor / fund conversations | June 2026</div>
+    </section>
+
+    <section class="slide" id="slide-2">
+      <div class="kicker">The gap</div>
+      <h2>Tokenization solved issuance. It did not solve liquidity.</h2>
+      <div class="split">
+        <div>
+          <p class="body-large">A token can represent ownership, but it does not create a buyer, a lender, a current valuation, or a recovery path.</p>
+          <div class="proof-row">
+            <div><strong>3&ndash;18 mo</strong><span>to exit a private property today</span></div>
+            <div><strong>All-or-nothing</strong><span>no secondary market for fractional ownership</span></div>
+            <div><strong>Deed &ne; liquidity</strong><span>Aspen &amp; RealT: title onchain did not create buyers</span></div>
+          </div>
+        </div>
+        <div class="ladder">
+          <div class="ladder-row done">Legal wrapper</div>
+          <div class="ladder-row done">Token registry</div>
+          <div class="ladder-row done">Transfer controls</div>
+          <div class="ladder-row missing">Asset-specific liquidity</div>
+          <div class="ladder-row missing">Ownership-backed credit</div>
+          <div class="ladder-row missing">Recovery when liquidity fails</div>
+        </div>
+      </div>
+      <p class="bottom-claim">Why now: token standards and issuance rails are mature, stablecoin settlement moves money compliantly across borders, and onchain capital is hunting real yield after emissions collapsed.</p>
+    </section>
+
+    <section class="slide thesis" id="slide-3">
+      <div class="kicker">Thesis</div>
+      <h2>Illiquidity is not a defect. It is a risk to price.</h2>
+      <div class="contrast">
+        <div class="contrast-card weak">
+          <span class="label">Most RWA tokenization</span>
+          <h3>Focuses on issuance</h3>
+          <p>Tokens, SPVs, compliance wrappers, transfer mechanics, and marketplace listings.</p>
+        </div>
+        <div class="contrast-card strong">
+          <span class="label">Settley</span>
+          <h3>Focuses on liquidity and recovery</h3>
+          <p>Committed asset-specific facilities, NAV-based discounts, compliance checks, explicit failure states, and recovery.</p>
+        </div>
+      </div>
+      <p class="bottom-claim">The category is not fractional property ownership. It is conditional liquidity infrastructure for illiquid assets.</p>
+    </section>
+
+    <section class="slide" id="slide-4">
+      <div class="kicker">Product primitive</div>
+      <h2>Every property gets a funded vault: a standing lender and buyer.</h2>
+      <div class="three-functions">
+        <div>
+          <span>01</span>
+          <h3>Borrow against it</h3>
+          <p>Owners and developers draw secured loans against tokenized ownership at conservative, NAV-based LTVs &mdash; capital works from day one.</p>
+        </div>
+        <div>
+          <span>02</span>
+          <h3>Sell to the vault</h3>
+          <p>Holders exit at a set discount to verified value &mdash; the same vault is the standing buyer and the liquidation path.</p>
+        </div>
+        <div>
+          <span>03</span>
+          <h3>Capital earns from day one</h3>
+          <p>Borrower-paid interest on deployed capital, fees on committed capacity, rent-bearing exposure on acquired positions.</p>
+        </div>
+      </div>
+      <p class="bottom-claim">One vault, multiple modes &mdash; borrow-against-ownership, sell-to-vault, bridge and improvement finance &mdash; each draw conditional on committed capacity, compliance, NAV freshness, and recovery rights.</p>
+    </section>
+
+    <section class="slide" id="slide-worked">
+      <div class="kicker">Worked example</div>
+      <h2>One $1M Nairobi property, end to end.</h2>
+      <div class="pricing-grid">
+        <div class="formula-card">
+          <span>Liquidity reserve</span>
+          <strong>$150k vault = 15% of NAV</strong>
+          <p>Senior tranche 70% ($105k) targets ~6%. Junior 30% ($45k) targets 12&ndash;15% and absorbs losses first &mdash; down to roughly a 36% NAV decline before Senior is touched.</p>
+        </div>
+        <div class="formula-card">
+          <span>Investor exit</span>
+          <strong>Exit = NAV &times; (1 &minus; 5% &minus; util &minus; stale)</strong>
+          <p>A holder sells to the vault ~5&ndash;8% below last-verified NAV. A 10% exit wave reaches the circuit breaker &mdash; liquidity is conditional and property-specific, by design.</p>
+        </div>
+      </div>
+      <div class="state-strip">
+        <span>$150k reserve &middot; $1M property</span>
+        <span>5&ndash;8% exit discount to NAV</span>
+        <span>9% &rarr; 4% net distributable yield</span>
+      </div>
+      <p class="bottom-claim">LPs buy rent-producing exposure at a discount and earn the rent &mdash; Senior ~6%, Junior 12&ndash;15% first-loss. The base: onchain treasuries and vaults seeking real yield, not emissions.</p>
+    </section>
+
+    <section class="slide" id="slide-10">
+      <div class="kicker">Market</div>
+      <h2>Start narrow and provable: the Kenya diaspora corridor.</h2>
+      <p class="lead">Real estate is tangible, income-producing, and visibly illiquid &mdash; the cleanest asset to prove conditional liquidity. We start where diaspora capital is abundant and access is broken.</p>
+      <div class="proof-row">
+        <div><strong>$4.95B</strong><span>annual formal Kenya remittances (TAM)</span></div>
+        <div><strong>~$247M</strong><span>discretionary investible share (SAM, 5%)</span></div>
+        <div><strong>~$2.5M</strong><span>Year 1&ndash;2 pilot capture (SOM, 1% of SAM)</span></div>
+      </div>
+      <p class="bottom-claim">The same facility model extends to private credit, infrastructure, and alternative assets as tokenized ownership grows and liquidity stays scarce.</p>
+    </section>
+
+    <section class="slide" id="slide-competition">
+      <div class="kicker">Competition</div>
+      <h2>Everyone tokenizes ownership. No one prices the exit.</h2>
+      <div class="asset-grid">
+        <div><span>Public REITs</span><strong>Liquid but pooled</strong><p>You cannot buy one building, and emerging-market access is indirect.</p></div>
+        <div><span>RE crowdfunding</span><strong>Single-asset, locked</strong><p>No secondary exit; equity-only downside; long lock-ups.</p></div>
+        <div><span>Private RE funds</span><strong>Gated and exclusive</strong><p>$100k+ minimums, quarterly gates, no retail or cross-border access.</p></div>
+        <div><span>Security-token platforms</span><strong>Deed onchain, no buyers</strong><p>Aspen and RealT proved a tokenized deed alone creates no secondary market.</p></div>
+      </div>
+      <p class="bottom-claim">Only Settley adds conditional, property-specific liquidity and a legally defined hard-asset recovery path &mdash; a corridor-native, compliance-embedded settlement layer.</p>
+    </section>
+
+    <section class="slide" id="slide-11">
+      <div class="kicker">Business model</div>
+      <h2>Two fees today; credit fees with the first pilot.</h2>
+      <div class="revenue-grid">
+        <div>
+          <span>01</span>
+          <strong>Onboarding fee</strong>
+          <p>Per property: create the compliant vault and list the asset.</p>
+        </div>
+        <div>
+          <span>02</span>
+          <strong>Secondary fee</strong>
+          <p>On every sell-to-vault exit and compliant transfer.</p>
+        </div>
+        <div>
+          <span>03</span>
+          <strong>Availability share &middot; later</strong>
+          <p>Protocol share of committed LP capital once vaults scale.</p>
+        </div>
+        <div>
+          <span>04</span>
+          <strong>Loan origination &amp; servicing &middot; with the pilot</strong>
+          <p>Borrower-paid: origination on each advance, servicing on outstanding balances.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-12">
+      <div class="kicker">Traction</div>
+      <h2>Live on Base mainnet today. Building the settlement layer next.</h2>
+      <div class="status-grid">
+        <div class="status-card done">
+          <span>Base mainnet</span>
+          <strong>150 users, zero marketing</strong>
+          <p>Users buy fractional test properties and view their onchain ownership on Base mainnet today &mdash; 150 signed up organically, with no paid acquisition.</p>
+        </div>
+        <div class="status-card done">
+          <span>Base mainnet</span>
+          <strong>Onchain deed</strong>
+          <p>Ownership recorded and verifiable onchain, with KYC, admin, and owner portals deployed across our services.</p>
+        </div>
+        <div class="status-card active">
+          <span>Building</span>
+          <strong>Conditional-liquidity rails</strong>
+          <p>Funding builds the Stellar-native vault, settlement, and recovery layer the prototype does not yet have.</p>
+        </div>
+      </div>
+      <p class="bottom-claim">First asset market secured: a Kenya pilot pipeline sourced through our cofounder's on-the-ground introductions.</p>
+    </section>
+
+    <section class="slide" id="slide-13">
+      <div class="kicker">Team</div>
+      <h2>A compact team built for regulated tokenized asset infrastructure.</h2>
+      <div class="team-grid">
+        <div>
+          <span>CEO</span>
+          <strong>Temisan Agbajoh</strong>
+          <p>8 years across banking, venture building, and digital assets. Currently designs tokenised fund architecture at ZILO for institutional asset managers.</p>
+        </div>
+        <div>
+          <span>CTO</span>
+          <strong>Gbenga Ajiboye</strong>
+          <p>Blockchain engineer with 4 years in smart-contract development and implementation experience across Settley product surfaces.</p>
+        </div>
+        <div>
+          <span>CLO</span>
+          <strong>Naro Omo-Osagie</strong>
+          <p>Digital Policy Lead focused on regulatory navigation, policy interpretation, and compliance-aware market entry.</p>
+        </div>
+        <div>
+          <span>COO</span>
+          <strong>John Osunhon</strong>
+          <p>Real estate operator with property-market experience and a global network for sourcing, partners, and execution.</p>
+        </div>
+      </div>
+      <p class="bottom-claim">Not first-timers learning the space: the team is currently employed inside tokenized-fund infrastructure, real estate, and digital policy &mdash; the exact domains Settley operates in.</p>
+    </section>
+
+    <section class="slide" id="slide-14">
+      <div class="kicker">Use of funds</div>
+      <h2>Capital turns a live Base prototype into Stellar-native settlement infrastructure.</h2>
+      <div class="funds-grid">
+        <div><strong>Engineering</strong><span>Protocol implementation, app layer, vault accounting, integrations.</span></div>
+        <div><strong>Security</strong><span>Audits, test coverage, monitoring, key management.</span></div>
+        <div><strong>Legal and compliance</strong><span>Opinions, offering documents, KYC/AML partners, jurisdiction review.</span></div>
+        <div><strong>Pilot execution</strong><span>Asset sourcing, valuation, operator setup, LP onboarding.</span></div>
+      </div>
+      <p class="ask-line">Ask: $150k (SCF / XLM) to ship three things in 6 months: (1) the conditional-liquidity vault live on testnet, (2) the first Nairobi pilot onboarded with an LP backstop, (3) a legal opinion on the structure. Each milestone is a go/no-go gate.</p>
+    </section>
+
+    <section class="slide closing" id="slide-15">
+      <div class="kicker">The opportunity</div>
+      <h2>The next RWA category leader will not just issue tokens. It will make ownership settle.</h2>
+      <div class="closing-grid">
+        <div>
+          <p class="body-large">Finance is borrowing and lending &mdash; nothing new. Settley's novelty is who gets to participate, and which assets they can finance. We build the rails; we run the business development.</p>
+        </div>
+        <div class="closing-list">
+          <span>A diaspora investor buys a Nairobi home &mdash; and can exit onchain.</span>
+          <span>An onchain vault earns real rent, not emissions.</span>
+          <span>A homeowner finances their house onchain.</span>
+        </div>
+      </div>
+      <p class="closing-line">Settley makes illiquid ownership financeable.</p>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Deck controls">
+    <button id="prev" type="button">Prev</button>
+    <span id="counter">1 / 15</span>
+    <button id="next" type="button">Next</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>

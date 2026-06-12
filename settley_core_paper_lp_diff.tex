@@ -1,0 +1,914 @@
+\documentclass{article}
+%DIF LATEXDIFF DIFFERENCE FILE
+%DIF DEL settley_core_paper_v2.1_orig.tex   Fri Jun 12 05:48:11 2026
+%DIF ADD settley_core_paper.tex             Fri Jun 12 06:40:25 2026
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{array}
+\usepackage{colortbl}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xspace}
+
+\definecolor{darkblue}{rgb}{0, 0, 0.5}
+\hypersetup{colorlinks=true, citecolor=darkblue, linkcolor=darkblue, urlcolor=darkblue}
+
+\newcommand{\sysname}{\textsc{Settley}\xspace}
+
+\title{Conditional Liquidity Infrastructure for Tokenized Real World Assets}
+
+\author{Temisan Gerrard \\ Independent Researcher \& Founder, Settley \\ \texttt{temisan@settley.co}}
+
+\date{Version 2.1 --- June 2026}
+%DIF PREAMBLE EXTENSION ADDED BY LATEXDIFF
+%DIF UNDERLINE PREAMBLE %DIF PREAMBLE
+\RequirePackage[normalem]{ulem} %DIF PREAMBLE
+\RequirePackage{color}\definecolor{RED}{rgb}{1,0,0}\definecolor{BLUE}{rgb}{0,0,1} %DIF PREAMBLE
+\providecommand{\DIFaddtex}[1]{{\protect\color{blue}\uwave{#1}}} %DIF PREAMBLE
+\providecommand{\DIFdeltex}[1]{{\protect\color{red}\sout{#1}}} %DIF PREAMBLE
+%DIF SAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddbegin}{} %DIF PREAMBLE
+\providecommand{\DIFaddend}{} %DIF PREAMBLE
+\providecommand{\DIFdelbegin}{} %DIF PREAMBLE
+\providecommand{\DIFdelend}{} %DIF PREAMBLE
+\providecommand{\DIFmodbegin}{} %DIF PREAMBLE
+\providecommand{\DIFmodend}{} %DIF PREAMBLE
+%DIF FLOATSAFE PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFaddFL}[1]{\DIFadd{#1}} %DIF PREAMBLE
+\providecommand{\DIFdelFL}[1]{\DIFdel{#1}} %DIF PREAMBLE
+\providecommand{\DIFaddbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFaddendFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelbeginFL}{} %DIF PREAMBLE
+\providecommand{\DIFdelendFL}{} %DIF PREAMBLE
+%DIF HYPERREF PREAMBLE %DIF PREAMBLE
+\providecommand{\DIFadd}[1]{\texorpdfstring{\DIFaddtex{#1}}{#1}} %DIF PREAMBLE
+\providecommand{\DIFdel}[1]{\texorpdfstring{\DIFdeltex{#1}}{}} %DIF PREAMBLE
+\providecommand{\DIFscaledelfig}{0.5}
+%DIF HIGHLIGHTGRAPHICS PREAMBLE %DIF PREAMBLE
+\RequirePackage{settobox} %DIF PREAMBLE
+\RequirePackage{letltxmacro} %DIF PREAMBLE
+\newsavebox{\DIFdelgraphicsbox} %DIF PREAMBLE
+\newlength{\DIFdelgraphicswidth} %DIF PREAMBLE
+\newlength{\DIFdelgraphicsheight} %DIF PREAMBLE
+% store original definition of \includegraphics %DIF PREAMBLE
+\LetLtxMacro{\DIFOincludegraphics}{\includegraphics} %DIF PREAMBLE
+\providecommand{\DIFaddincludegraphics}[2][]{{\color{blue}\fbox{\DIFOincludegraphics[#1]{#2}}}} %DIF PREAMBLE
+\providecommand{\DIFdelincludegraphics}[2][]{% %DIF PREAMBLE
+\sbox{\DIFdelgraphicsbox}{\DIFOincludegraphics[#1]{#2}}% %DIF PREAMBLE
+\settoboxwidth{\DIFdelgraphicswidth}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\settoboxtotalheight{\DIFdelgraphicsheight}{\DIFdelgraphicsbox} %DIF PREAMBLE
+\scalebox{\DIFscaledelfig}{% %DIF PREAMBLE
+\parbox[b]{\DIFdelgraphicswidth}{\usebox{\DIFdelgraphicsbox}\\[-\baselineskip] \rule{\DIFdelgraphicswidth}{0em}}\llap{\resizebox{\DIFdelgraphicswidth}{\DIFdelgraphicsheight}{% %DIF PREAMBLE
+\setlength{\unitlength}{\DIFdelgraphicswidth}% %DIF PREAMBLE
+\begin{picture}(1,1)% %DIF PREAMBLE
+\thicklines\linethickness{2pt} %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\framebox(1,1){}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,0){\line( 1,1){1}}}% %DIF PREAMBLE
+{\color[rgb]{1,0,0}\put(0,1){\line(1,-1){1}}}% %DIF PREAMBLE
+\end{picture}% %DIF PREAMBLE
+}\hspace*{3pt}}} %DIF PREAMBLE
+} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbegin}{\DIFaddbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddend}{\DIFaddend} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbegin}{\DIFdelbegin} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelend}{\DIFdelend} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbegin}{\DIFOaddbegin \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbegin}{\DIFOdelbegin \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelend}{\DIFOaddend \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddbeginFL}{\DIFaddbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOaddendFL}{\DIFaddendFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelbeginFL}{\DIFdelbeginFL} %DIF PREAMBLE
+\LetLtxMacro{\DIFOdelendFL}{\DIFdelendFL} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddbeginFL}{\DIFOaddbeginFL \let\includegraphics\DIFaddincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFaddendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelbeginFL}{\DIFOdelbeginFL \let\includegraphics\DIFdelincludegraphics} %DIF PREAMBLE
+\DeclareRobustCommand{\DIFdelendFL}{\DIFOaddendFL \let\includegraphics\DIFOincludegraphics} %DIF PREAMBLE
+%DIF AMSMATHULEM PREAMBLE %DIF PREAMBLE
+\makeatletter %DIF PREAMBLE
+\let\sout@orig\sout %DIF PREAMBLE
+\renewcommand{\sout}[1]{\ifmmode\text{\sout@orig{\ensuremath{#1}}}\else\sout@orig{#1}\fi} %DIF PREAMBLE
+\makeatother %DIF PREAMBLE
+%DIF END PREAMBLE EXTENSION ADDED BY LATEXDIFF
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\sysname is a \textbf{proposed} conditional liquidity and settlement infrastructure for tokenized real-world assets (RWAs). Rather than forcing inherently illiquid physical assets into continuous crypto-native pricing, \sysname combines conventional real-estate private-equity mechanics with programmable settlement, distribution, and \textbf{property-specific conditional liquidity}. The contemplated structure separates the legal person, the asset-holding vehicle, and the code layer: a registered Wyoming DAO LLC or similar recognized legal entity owns or controls property-specific SPV or asset-holding interests, while smart contracts record token balances, enforce transfer restrictions, automate distributions, and execute disclosed governance thresholds. The protocol provides \textbf{dedicated vault-funded secondary liquidity for each onboarded property or property cohort, subject to reserve size, utilization limits, compliance checks, and circuit breakers}, rather than guaranteed exits. It rests on four integrated design choices: (1) a \textbf{Stale-but-Verifiable NAV Oracle}; (2) a \textbf{Property-Specific Liquidity Vault Model}; (3) a \textbf{Compliance-Embedded Transfer Layer}; and (4) a \textbf{Hard-Asset Recovery and Wind-Down Mechanism} governed by legal documents and smart-contract logic. We present the proposed architecture, an illustrative deterministic economic model, a jurisdiction-aware compliance architecture, and a phased Kenya diaspora Proof of Concept (PoC) with explicit validation gates.
+\end{abstract}
+
+\noindent\textbf{Disclaimer.} This paper is a protocol and legal-architecture proposal. It is not an offer to sell securities, investment advice, a legal opinion, evidence of regulatory approval, or evidence of realized investor demand. All ownership, transfer, custody, redemption, forced-transfer, and wind-down mechanics described here are subject to governing documents, regulatory clearance, and applicable law.
+
+\noindent\textbf{AI Disclosure.} The author used AI-assisted drafting and editing tools to revise structure, wording, and formatting. The author reviewed and accepts responsibility for the paper's claims, citations, analysis, and final text.
+
+\section{Introduction and Thesis}
+
+Real estate is the world's largest asset class---Savills estimates the total value of global real estate at roughly USD 300--380 trillion~\cite{savills}---yet it remains structurally illiquid. Current RWA tokenization efforts frequently fail by imposing crypto-native assumptions (continuous algorithmic pricing, permissionless retail secondary trading) onto physical assets constrained by valuation lag, title transfer, tenant risk, and local law.
+
+\sysname's central thesis is that \textbf{illiquidity is a design constraint, not a defect to be wished away}. Instead of promising impossible liquidity, \sysname prices and allocates illiquidity transparently through NAV anchoring, time-decaying discounts, tranche-based risk absorption, and compliance-aware transfer restrictions.
+
+\subsection{The Four Fractures of Real Estate}
+\begin{enumerate}
+    \item \textbf{Illiquidity \& Exit Friction}: Traditional property exits take 3--18 months, and there is no secondary market for fractional ownership; investors must sell 100\% of the asset or nothing.
+    \item \textbf{Retail Exclusion}: High capital requirements (private-equity minimums, large deposits) exclude a large majority of households from direct property ownership; financial-inclusion gaps are well documented in the global market for affordable investment access~\cite{worldbank}.
+    \item \textbf{Transaction Cost Drag}: Traditional deals incur an estimated 6--10\% in friction (agents, lawyers, title, escrow, stamp duty, FX), the precise breakdown of which is jurisdiction-dependent (Section~\ref{sec:market}).
+    \item \textbf{Cross-Border Infrastructure Gap}: High-yield emerging markets (e.g., Nairobi at 8--10\% gross) are inaccessible to global capital due to a lack of trusted, compliant bridging infrastructure.
+\end{enumerate}
+
+\subsection{Contribution and Positioning}
+\sysname should not be read as a deployed protocol or as infrastructure that ``guarantees liquidity,'' but as a proposed design that \emph{prices and allocates illiquidity transparently}. Relative to existing alternatives (Section~\ref{sec:competitive}), its contribution is the proposed integration of (i) a conservative, episodic valuation oracle, (ii) property-specific conditional liquidity vaults with explicit failure states, and (iii) a legally defined hard-asset recovery path---into a single, compliance-embedded settlement layer.
+
+\section{Market and Regulatory Context}
+\label{sec:market}
+
+\subsection{Market Data}
+\begin{itemize}
+    \item \textbf{Global Real Estate TAM}: $\sim$USD 300--380T~\cite{savills}.
+    \item \textbf{Kenya Diaspora Remittances}: USD 4.945B in 2024, up from USD 4.190B in 2023 (Commonwealth Secretariat, citing Central Bank of Kenya)~\cite{commonwealth,cbk}. This figure reflects \emph{formal-channel} flows; informal flows may increase the addressable pool. Earlier internal drafts cited a higher $\sim$USD 7.7B figure; we adopt the official formal-channel figure here and flag the discrepancy explicitly.
+    \item \textbf{Remittance Uses \& Frictions}: The KNBS/CBK/FSD Kenya 2025 Remittances Household Survey provides primary data on remittance channels, costs, and end uses, supporting the case for redirecting a discretionary share toward regulated investment~\cite{knbs}.
+    \item \textbf{Nairobi Yields}: 8--10\% gross yields in satellite towns, subject to the net-yield waterfall in Section~\ref{sec:cashflow}~\cite{vasilia}.
+\end{itemize}
+
+\subsection{TAM / SAM / SOM Funnel}
+Annual remittances are \emph{not} addressable investment volume. We model the funnel conservatively:
+\begin{table}[h]
+\centering
+\caption{Market Sizing Funnel (Illustrative, Kenya PoC)}
+\label{tab:funnel}
+\begin{tabular}{lrl}
+\toprule
+\textbf{Layer} & \textbf{Estimate} & \textbf{Basis} \\
+\midrule
+TAM (annual formal remittances) & USD 4.945B & CBK / Commonwealth 2024~\cite{commonwealth,cbk} \\
+SAM (discretionary investible share, 5\%) & $\sim$USD 247M & Assumption, to be validated via~\cite{knbs} \\
+SOM (Year 1--2 PoC capture, 1\% of SAM) & $\sim$USD 2.5M & Conservative pilot target \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The 5\% discretionary share is an assumption to be validated against the KNBS/FSD survey data on remittance end-use~\cite{knbs}; it is presented as a sizing illustration, not a forecast.
+
+\subsection{Regulatory Pathway}
+The Kenya PoC is designed to seek authorization under the \textbf{Capital Markets Authority (CMA) Regulatory Sandbox}, a limited-scale, supervised testing environment for capital-markets innovation~\cite{bowmans,cmasandbox}. The contemplated governing entity is a registered Wyoming DAO LLC or similar recognized legal entity, with each property held through a jurisdiction-appropriate SPV or asset-holding vehicle. Wyoming law treats a decentralized autonomous organization as a form of limited liability company organized under the Wyoming DAO Supplement, and requires the relevant articles and/or operating agreement to address the role of smart contracts in governance~\cite{wyodao,wyososdao}. The CMA's authority and the statutory definition of ``securities'' derive from the Capital Markets Act~\cite{capmarketsact}; any Kenyan property-holding SPV would be incorporated under the Companies Act 2015~\cite{kenyacompanies}. Kenyan legal commentary notes genuine classification uncertainty for tokenized real-estate vehicles, which may be treated as securities, virtual assets, or both, and advises early preparation of governance, AML/CFT, custody, disclosure, and licensing frameworks~\cite{kenyalegal}. Investor-origin jurisdictions impose additional constraints: the UK FCA cryptoasset and financial-promotions regime~\cite{fca}, the EU MiCA framework~\cite{mica}, and the UAE VARA rulebook~\cite{vara}, each addressed in Section~\ref{sec:compliance}.
+
+\section{Competitive Landscape}
+\label{sec:competitive}
+
+\begin{table}[h]
+\centering
+\caption{Comparison Against Existing Real-Estate Investment Vehicles}
+\label{tab:competitive}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{2.6cm}p{2.6cm}p{2.6cm}p{2.6cm}p{2.6cm}@{}}
+\toprule
+\textbf{Dimension} & \textbf{Public REIT} & \textbf{RE Crowdfunding} & \textbf{Private RE Fund} & \textbf{Security-Token Platform} & \textbf{\sysname} \\
+\midrule
+Liquidity & High (listed) & Very low / lock-up & Low (gates) & Low--moderate & Conditional, property-specific vault \\
+Asset granularity & Pooled portfolio & Single deal & Pooled & Single SPV & Single SPV \\
+Min. ticket & Low & Medium & High (\$100K+) & Medium & Low \\
+Valuation cadence & Continuous (market) & Episodic & Quarterly NAV & Varies & Quarterly stale-but-verifiable \\
+Compliance model & Fully regulated & Platform-level & Fund docs & Token-embedded & Embedded + fiat chokepoint \\
+Cross-border retail & Indirect & Limited & Restricted & Limited & Corridor-native (diaspora) \\
+Downside backstop & Equity only & Equity only & Equity only & Equity only & Hard-asset recovery (Sec.~\ref{sec:winddown}) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent \sysname's differentiation is not any single mechanism---tranching, NAV oracles, and SPV wrappers all exist---but their integration into a corridor-native, compliance-embedded layer with an explicit, legally defined recovery path.
+
+\subsection{Novelty Relative to Prior Pilots}
+Tokenized real estate is not new; its \emph{liquidity} is the unsolved problem. Single-asset security tokens (e.g., the St.\ Regis Aspen token~\cite{aspencoin}) and at-scale fractional-rental platforms~\cite{realt} demonstrated that placing a deed on\DIFdelbegin \DIFdel{-}\DIFdelend chain does not, by itself, create a deep secondary market---a limitation institutional analyses of tokenization anticipated~\cite{oecd,bis}. In parallel, regulator-supervised programmes---MAS Project Guardian~\cite{guardian}, the UK Digital Securities Sandbox~\cite{ukdss}, and DLT-securities statutes in Luxembourg, Germany, and Switzerland---have legitimized the \emph{issuance and settlement} of tokenized securities, but have largely left \emph{retail secondary liquidity for illiquid physical assets} unaddressed.
+
+\sysname's positioning is narrower than ``tokenized real estate.'' To our knowledge, the distinctive design claim is the combination of: (i) stale-but-verifiable NAV, (ii) property-specific conditional liquidity that intentionally prices illiquidity instead of pretending to eliminate it, (iii) credential-gated compliance~\cite{sbt,erc5192,w3c-vc}, and (iv) a legally defined wind-down path in a property-specific settlement layer. The liquidity mechanism is scoped to each property or property cohort, so a strong, in-demand asset can support a deeper reserve and tighter spread while a weak asset may have only thin backstop liquidity or no practical liquidity beyond wind-down. This is a comparative positioning claim, not a proof of absolute novelty.
+
+\section{System Participants and Legal Structure}
+
+\sysname is proposed settlement and liquidity infrastructure, \emph{not} a real-estate operating company. The boundary between legal entity, asset-holding vehicle, code layer, and off-chain actors is explicit:
+
+\begin{table}[h]
+\centering
+\caption{System Participants and Responsibilities}
+\label{tab:participants}
+\begin{tabular}{@{}p{3.2cm}p{9.5cm}@{}}
+\toprule
+\textbf{Participant} & \textbf{Role \& Responsibility} \\
+\midrule
+Registered Wyoming DAO LLC / Governing Entity & Recognized legal person; enters contracts; owns or controls SPV or asset-holding interests; defines token-holder rights, governance thresholds, transfer restrictions, and wind-down rules in its operating agreement and offering documents. \\
+Asset-Holding SPV & Jurisdiction-specific property-holding vehicle; holds legal title or local asset interests subject to local law and the governing entity's control rights. \\
+Smart-Contract Layer & Execution and compliance infrastructure: token registry, credential checks, transfer controls, governance thresholds, cashflow distribution, and per-property liquidity-vault management. The code enforces disclosed rules but is not itself the legal person. \\
+Licensed Appraiser & Independent quarterly valuations feeding the \DIFdelbeginFL \DIFdelFL{on-chain }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{onchain }\DIFaddendFL NAV oracle. \\
+Property Manager & Local vetted operator: tenant relations, rent collection, maintenance, bound by SLA. \\
+Liquidity Providers (LPs) & Institutional/accredited capital committing to a specific property's conditional redemption reserve; earn compensation \DIFdelbeginFL \DIFdelFL{for knowingly acquiring that property's }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{through a stack of: an availability fee on committed-but-undrawn capacity (illustrative: 1--2\% p.a.), the illiquidity spread on acquired }\DIFaddendFL token exposure at \DIFdelbeginFL \DIFdelFL{a discount. }\DIFdelendFL \DIFaddbeginFL \DIFaddFL{exit, and the rental yield on inventory held. LP demand at positive fee levels is unvalidated; see Section~\ref{sec:lpsupply}. }\DIFaddendFL \\
+Eligible Investors & Direct token holders who satisfy KYC/AML, suitability/accreditation where required, jurisdictional, and sanctions checks. Tokens represent economic and, where applicable, governance rights defined by the operating agreement and offering documents. \\
+Regulator (CMA) & Would supervise the PoC if accepted into the Regulatory Sandbox. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Protocol Architecture: The Four Engines}
+
+\sysname is \textbf{chain-agnostic by design}. An early tokenization and on\DIFdelbegin \DIFdel{-}\DIFdelend chain deed prototype is already deployed on Base \DIFaddbegin \DIFadd{mainnet }\DIFaddend (an EVM chain), \DIFaddbegin \DIFadd{where fractional interests in test properties can be purchased today, }\DIFaddend demonstrating compliant minting, fractional purchase, and on\DIFdelbegin \DIFdel{-}\DIFdelend chain ownership records; the \textbf{conditional-liquidity vault layer} specified in this paper is the unbuilt core contribution and is portable across smart-contract runtimes. The production PoC \DIFdelbegin \DIFdel{commits to a single chain selected for }\DIFdelend \DIFaddbegin \DIFadd{targets Stellar, with the conditional-liquidity vault, settlement, and recovery layer implemented as Soroban contracts; Stellar is selected for its }\DIFaddend stablecoin depth, \DIFdelbegin \DIFdel{compliance tooling, and ecosystem support, with Stellar}\DIFdelend \DIFaddbegin \DIFadd{anchor network for fiat on}\DIFaddend /\DIFdelbegin \DIFdel{Soroban the current leading candidate}\DIFdelend \DIFaddbegin \DIFadd{off-ramps, native asset-level compliance controls, and low-cost settlement suited to remittance-scale transactions}\DIFaddend . Cross-chain portability introduces unresolved differences in token standards, custody, and bridge risk that are deferred to a future specification.
+
+\begin{enumerate}
+    \item \textbf{Legal Entity and Property Acquisition Engine}: Formation of the registered governing entity, creation or acquisition of the property-holding SPV or asset interest, title verification, and on\DIFdelbegin \DIFdel{-}\DIFdelend chain registration of asset metadata and legal-wrapper hashes. Configuration-driven to add jurisdictions without core rewrites.
+    \item \textbf{Tokenisation Engine}: Mints tokens representing the economic and, where applicable, governance rights defined in the governing entity's operating agreement and offering documents. All transfers are strictly permissioned through a \textbf{credential-gated compliance layer}. Rather than maintaining only a static allowlist inside the token contract, each verified participant holds a non-transferable \textbf{Soulbound Token (SBT)} or equivalent credential bound to their wallet that attests their compliance state---KYC status, investor accreditation or suitability where required, jurisdiction, and sanctions clearance. The security-token contract verifies the counterparties' credentials at transfer time and reverts any transfer in which a party lacks a valid, unrevoked credential~\cite{sbt,erc5192,w3c-vc}. This code-level control supplements, but does not replace, legal documents and regulated onboarding.
+    \item \textbf{Lifecycle Contracts}: Automate the cashflow waterfall---rent collected in KES is converted to stablecoins, reserves are deducted, and net yield is distributed pro-rata (Section~\ref{sec:cashflow}).
+    \item \textbf{Liquidity Provision Protocol}: The core primitive. Each onboarded property is assigned a dedicated vault or liquidity sleeve. LPs commit capital to that property-specific reserve, which \DIFdelbegin \DIFdel{offers }\DIFdelend \DIFaddbegin \DIFadd{deploys in two modes: }\emph{\DIFadd{ownership-backed credit}}\DIFadd{---secured loans against eligible token positions at conservative, NAV-based loan-to-value ratios, the primary revenue-bearing deployment (Section~\ref{sec:credit})---and }\DIFaddend \emph{conditional} secondary exits for that property only at a dynamic discount to last-verified NAV, subject to utilization limits and circuit breakers (Section~\ref{sec:vault}). \DIFaddbegin \DIFadd{The sell-to-vault mechanism doubles as the liquidation path for defaulted loans.
+}\DIFaddend \end{enumerate}
+
+\section{NAV Oracle and Valuation Governance}
+
+Forcing continuous algorithmic pricing on real estate produces false precision. \sysname proposes a \textbf{stale-but-verifiable} NAV oracle.
+
+\paragraph{Baseline NAV.} Anchored to the last verified arm's-length purchase price or a formal appraisal by a CMA-licensed local appraiser.
+
+\paragraph{Update cadence \& fallback.} A multi-sig (\sysname + independent licensed appraiser) pushes updated NAV quarterly (every 90 days). If no valuation is submitted within 95 days, the contract automatically applies a conservative stress haircut (e.g., $-15\%$) to protect the relevant property vault and force prompt action rather than freezing the protocol.
+
+\paragraph{Two-layer circuit breaker.} We replace a naive flat cap with two regimes:
+\begin{itemize}
+    \item \textbf{Ordinary updates} are bounded by a $\pm 5\%$ per-quarter threshold to resist manipulation and noise.
+    \item \textbf{Extraordinary impairment} (title dispute, casualty, political/currency shock, tenant default) triggers an emergency valuation workflow: independent appraiser confirmation, governance approval, enhanced disclosure, and temporary redemption controls. This prevents a flat cap from masking a genuine gap-down.
+\end{itemize}
+
+\paragraph{Honesty of trust model.} This is a \emph{permissioned, governed valuation committee} with on\DIFdelbegin \DIFdel{-}\DIFdelend chain publication---not a decentralized oracle. Appraiser selection, rotation, conflict-of-interest rules, liability, valuation standards, audit trails, and dispute resolution are governed off-chain and disclosed. Decentralization of the oracle is explicitly deferred to Phase 3.
+
+\section{Liquidity Vault Economics}
+\label{sec:vault}
+
+The proposed Liquidity Provision Protocol does \textbf{not} guarantee platform-wide liquidity. It is a set of property-specific conditional redemption reserves. Each onboarded property receives a dedicated vault or segregated liquidity sleeve tied to that property's SPV or asset-holding interest, valuation history, trading profile, tenant quality, jurisdiction, and expected exit demand. LP capital committed to one property does not back exits for another property unless explicitly documented in a shared property-cohort structure. \DIFaddbegin \DIFadd{Committed capital is not intended to sit idle awaiting exits: its primary deployment is ownership-backed credit (Section~\ref{sec:credit}), with exit support provided as a capped, conditional capacity on the same balance sheet.
+}\DIFaddend 
+
+Operationally, the sequence is:
+\begin{enumerate}
+    \item A property is onboarded and assigned a liquidity tier and vault configuration.
+    \item LPs commit stablecoin capital to that property-specific reserve.
+    \item The vault serves as a conditional backstop buyer for exits from that property only.
+    \item Exit pricing is based on last-verified NAV minus an explicit illiquidity spread and utilization-based discount.
+    \item LP returns \DIFdelbegin \DIFdel{come from the }\DIFdelend \DIFaddbegin \DIFadd{comprise four stacked components: borrower-paid interest on capital deployed as ownership-backed credit (the primary, exogenously funded component; Section~\ref{sec:credit}), an availability fee on committed-but-undrawn reserve capacity (illustrative parameter: 1--2\% p.a., a modeling assumption discussed in Section~\ref{sec:lpsupply}), the }\DIFaddend spread on acquired tokens \DIFdelbegin \DIFdel{, }\DIFdelend \DIFaddbegin \DIFadd{at exit, and }\DIFaddend the underlying rental yield attached to \DIFdelbegin \DIFdel{those tokens , and possible }\DIFdelend \DIFaddbegin \DIFadd{tokens the LP has acquired. Possible }\DIFaddend capital appreciation if the property performs \DIFaddbegin \DIFadd{is a further upside}\DIFaddend .
+    \item Where backstop liquidity is insufficient, the protocol falls back to circuit breakers, queued exits, P2P transfer where permitted, or structured wind-down.
+\end{enumerate}
+
+LPs are therefore not passive depositors in a generic DeFi pool. They are structured backstop buyers for a specific property exposure. Their compensation is the price discount, current income, and upside attached to acquired tokens; their risk is that the acquired exposure may prove hard to sell, suffer NAV impairment, or lose value in a legal wind-down.
+
+\subsection{Solvency Rule and Dynamic Discount}
+Each property vault has its own reserve ratio, utilization caps, discount schedule, and replenishment rules. The PoC baseline \emph{illustrates} a target reserve of $\geq 15\%$ of that property's tokenized NAV in stablecoins, but this is a modeling parameter rather than a promise, forecast, or return guarantee. A high-quality, frequently traded property may justify a larger reserve and tighter base discount. A weaker or less demanded property may require a smaller reserve, wider discounts, stricter utilization limits, or no meaningful protocol-backed liquidity beyond an explicit wind-down path.
+
+On an exit request for property $i$, the buyback price is:
+\[
+\text{Exit Price}_i = \text{NAV}_i \times \left(1 - d_{\text{base},i} - d_{\text{util},i} - d_{\text{stale},i}\right)
+\]
+\begin{itemize}
+    \item $d_{\text{base},i}$: compensates LPs for the inherent illiquidity and risk of property $i$; the illustrative PoC baseline is 5\%, but the parameter widens or tightens by liquidity tier.
+    \item $d_{\text{util},i}$: increases as that property's vault capacity is consumed; the deterministic model uses 0.5\% per 10\% of reserve capacity used in a rolling 30-day window.
+    \item $d_{\text{stale},i}$: increases when the property's NAV is stale; the deterministic model uses 1\% if NAV is $>90$ days old.
+    \item A holding-period waiver may reduce $d_{\text{base},i}$ for long-term holders, but only while the property-specific reserve remains within its utilization limits.
+\end{itemize}
+
+\subsection{Property Liquidity Tiers}
+\begin{table}[h]
+\centering
+\caption{Illustrative Property-Specific Liquidity Profiles}
+\label{tab:liquiditytiers}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.6cm}p{4.3cm}p{3.8cm}p{4.4cm}@{}}
+\toprule
+\textbf{Tier} & \textbf{Typical Profile} & \textbf{Vault Configuration} & \textbf{Exit Consequence} \\
+\midrule
+Tier A / High Demand & Strong title, stable tenants, high investor demand, frequent turnover. & Deeper reserve, tighter base spread, faster replenishment process. & Routine exits may clear at a relatively modest discount while utilization remains low. \\
+Tier B / Standard & Ordinary income asset with acceptable legal and operating risk. & Baseline reserve and discount schedule. & Exits are supported conditionally, with discounts widening as utilization rises. \\
+Tier C / Thin Liquidity & Weak demand, valuation uncertainty, vacancy pressure, or limited LP appetite. & Smaller reserve, wider base spread, lower utilization caps. & Practical liquidity may be infrequent or expensive; investors should expect longer holding periods. \\
+No Backstop / Wind-Down Only & Material title, regulatory, operating, or valuation risk. & No active redemption reserve unless new LP capital is specifically committed. & The protocol discloses that exits rely on compliant P2P transfer where available or the legal wind-down path. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\DIFaddbegin \subsection{\DIFadd{LP Supply: Who Funds the Reserve and Why}}
+\label{sec:lpsupply}
+
+\DIFadd{The sections above model the exit side of the vault: pricing, discounts, tiers, and failure states. This subsection addresses the supply side---who commits the reserve capital and what return justifies that commitment.
+}
+
+\paragraph{\DIFadd{Curator-as-allocator framing.}}
+\DIFadd{Modern onchain credit markets have demonstrated a workable pattern for deploying capital against illiquid or heterogeneous collateral: isolated, per-collateral markets with third-party curators allocating vault deposits market-by-market. Morpho Blue's architecture, for example, allows specialist allocators such as Gauntlet and Steakhouse to underwrite one named market rather than accepting pooled, undifferentiated exposure~\mbox{%DIFAUXCMD
+\cite{morpho}}\hskip0pt%DIFAUXCMD
+. }\sysname\DIFadd{'s property-specific vault design maps cleanly onto this model: a curator underwrites one named asset rather than a diversified pool. Tokenized single assets let the curator re-assemble diversification at the allocation layer---selecting five or ten individual properties rather than buying a single pooled block---so portfolio construction becomes a curation problem and the curator effectively plays the role of a REIT manager one property at a time. This framing also answers the idiosyncratic-risk objection: exposure is concentrated per market but diversified per curated allocation, and the curator's mandate is to screen which individual assets deserve commitment.
+}
+
+\paragraph{\DIFadd{Three underwriting hurdles.}}
+\DIFadd{Asset value is necessary but not sufficient. A rational LP or curator evaluates at minimum three additional criteria:
+}
+
+\begin{enumerate}
+    \item \textbf{\DIFadd{Carry versus onchain benchmark.}}
+    \DIFadd{Onchain stablecoin benchmarks---T-bill wrappers, savings-rate pools, money-market stablecoins---currently yield roughly 4--5\% on deployed capital. The net rental yield delivered to token holders, modeled at approximately 4.0\% after the waterfall deductions in Section~\ref{sec:cashflow}, does not by itself clear that hurdle. The LP return must therefore be presented as a }\emph{\DIFadd{stack}}\DIFadd{: (a) }\textbf{\DIFadd{borrower-paid loan interest}} \DIFadd{on capital deployed as ownership-backed credit (Section~\ref{sec:credit})---the primary component, because it is funded exogenously by borrower demand rather than by protocol subsidy; (b) an }\textbf{\DIFadd{availability fee}} \DIFadd{on committed-but-undrawn reserve capacity, paid from protocol fees and/or property-level charges; (c) the }\textbf{\DIFadd{discount-capture spread}} \DIFadd{on acquired token exposure at exit; and (d) the }\textbf{\DIFadd{rental yield}} \DIFadd{attached to token inventory the LP has acquired. Formally, the illustrative LP return is:
+    }\[
+    \DIFadd{r_{\mathrm{LP},i} \;=\; \ell_i \, w_i + f_{\mathrm{avail},i} \, (1 - w_i) + d_{\mathrm{base},i} \cdot u_i + y_i \cdot q_i
+    }\]
+    \DIFadd{where $\ell_i$ is the borrower-paid interest rate on the share $w_i$ of committed capital deployed as loans, $f_{\mathrm{avail},i}$ is the per-annum availability fee on the undrawn remainder (illustrative modeling parameter: 1--2\% p.a.), $d_{\mathrm{base},i} \cdot u_i$ is the blended spread earned on acquired tokens weighted by utilization, and $y_i \cdot q_i$ is the rental yield accruing on the acquired token inventory. The ordering is structural, not cosmetic: loan interest is the only component paid by a third party with independent demand for the capital, whereas the availability fee is a cost the structure itself must bear---which is why credit deployment is treated as the vault's primary mode (Section~\ref{sec:credit}). All levels are }\textbf{\DIFadd{disclosed modeling parameters, not promised returns}}\DIFadd{; actual rates, payers, and sustainability at pilot-scale AUT are subjects for Phase 2 validation.
+}
+
+    \item \textbf{\DIFadd{Exit liquidity of the LP position itself.}}
+    \DIFadd{Onchain vault allocators in established credit markets expect defined withdrawal mechanics. A }\sysname \DIFadd{LP position may be 12--24 months illiquid in the stressed or wind-down state: the LP has acquired token inventory that can only be liquidated through a compliant secondary transfer or the legal wind-down path described in Section~\ref{sec:winddown}. This duration and illiquidity profile is consistent with the }\textbf{\DIFadd{Senior tranche}} \DIFadd{(Class A): capped yield, last-loss position, and disclosed redemption terms---an instrument designed for onchain vault allocators such as credit funds with permitted RWA mandates, tokenized-asset desks, or yield-oriented family offices that can tolerate a defined duration. The }\textbf{\DIFadd{Junior tranche}} \DIFadd{(Class B), with first-loss exposure and an uncapped but uncertain return profile, targets crypto-native credit funds and specialist RWA underwriters that can price impaired exposure and hold through a potential wind-down cycle. Tranche structure is therefore not merely a yield-optimization mechanism; it is the mechanism that makes the LP supply problem tractable by matching instrument design to capital-source risk tolerance.
+}
+
+    \item \textbf{\DIFadd{Enforceability as the real underwriting question.}}
+    \DIFadd{A curator's decision ultimately reduces to the recovery path: can the LP actually recover capital if the property underperforms? Headline appraisal values are a necessary input but not the determinative factor. The curator must satisfy itself on Kenya title quality and registry enforceability (the ArdhiSasa land-registry system and underlying title chain), the governing entity's enforceable claim on and through the SPV (Wyoming DAO LLC operating agreement and Kenya Companies Act SPV structure), and the wind-down sequence and timelines disclosed in Section~\ref{sec:winddown}. These are not code-layer questions; they are legal-opinion questions, and their answers determine whether }\sysname\DIFadd{'s LP supply problem has a realistic solution.
+}\end{enumerate}
+
+\paragraph{\DIFadd{Precedent: permissioned RWA collateral in onchain credit.}}
+\DIFadd{Permissioned RWA collateral already operates inside onchain credit markets at meaningful scale. Apollo Global Management's tokenized credit fund ACRED is used as collateral in a permissioned Morpho market via Securitize's sToken compliance wrapper, enabling qualified investors to borrow against the position under KYC-gated access controls~\mbox{%DIFAUXCMD
+\cite{apolomorpho}}\hskip0pt%DIFAUXCMD
+. Fasanara Capital's mF-ONE note operates similarly, combining an onchain instrument with a permissioned deposit structure~\mbox{%DIFAUXCMD
+\cite{fasanara}}\hskip0pt%DIFAUXCMD
+. The compliance pattern in both cases is: permissioned isolated markets plus KYC-gated depositor vaults plus a qualified-investor check at the protocol layer. This is directly consistent with }\sysname\DIFadd{'s credential-gated transfer layer. It is important to state plainly that this framing shrinks the addressable ``DeFi capital'' to permissioned, KYC-gated instances. Permissionless vault depositors cannot participate in a structure that requires securities exemptions, suitability checks, and enforced transfer restrictions; the paper does not rely on that assumption.
+}
+
+\paragraph{\DIFadd{Residual LP-supply risk.}}
+\DIFadd{The LP supply mechanism carries its own unvalidated assumptions. Borrower demand at conservative advance rates is unvalidated; if owners and developers do not draw, the carry reverts to the subsidized availability-fee case. LP appetite at any positive availability-fee level is likewise unconfirmed as of the time of writing. Availability-fee levels that would clear the onchain benchmark may exceed what property economics can support at pilot-scale AUT---as the P\&L analysis in Appendix~C shows, the protocol itself is structurally subsidized at sub-\$27M AUT even before adding an availability fee. A specific property may attract no LP capital at all, leaving it classified as Tier C or No Backstop and relying entirely on the wind-down path already disclosed in the tier table above. These risks are part of the honest picture that the protocol is designed to surface, not to hide.
+}
+
+\DIFaddend \subsection{Vault State Machine}
+\begin{table}[h]
+\centering
+\caption{Property Vault State Machine (utilization = rolling redemptions / property reserve)}
+\label{tab:statemachine}
+\begin{tabular}{@{}p{2.4cm}p{3.2cm}p{6.8cm}@{}}
+\toprule
+\textbf{State} & \textbf{Condition} & \textbf{Protocol Action} \\
+\midrule
+Normal & Utilization $<30\%$ & Eligible exits from that property are processed at the tier-defined discount; LPs acquire property tokens below NAV and receive the associated yield exposure. \\
+Stressed & Utilization 30--60\% & Discount widens; exit size may be throttled; automated alerts invite LP replenishment for that property only. \\
+Circuit Breaker & Utilization $>60\%$ & 72-hour pause on protocol-backed redemptions for that property; compliant P2P trading may continue at market-driven discounts; governance initiates emergency NAV re-verification or reserve restructuring. \\
+Wind-Down & Reserve exhausted, no replenishment & Protocol-backed redemptions stop; the SPV wind-down clause may be triggered if governance and legal conditions are met (Section~\ref{sec:winddown}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent A formal numeric stress analysis of these states (exit demand of 10\%, 30\%, 60\%; NAV declines of 0--20\%; vacancy shocks) is given in Appendix~C. The honest conclusion is that a property-specific reserve supports \emph{routine} exits for that asset, not a mass bank run and not platform-wide liquidity. Liquidity can be deep, thin, or absent depending on the property.
+
+\DIFaddbegin \subsection{\DIFadd{Ownership-Backed Credit: The Primary Deployment Mode}}
+\label{sec:credit}
+
+\DIFadd{The same primitive that supports a conditional sale supports a conditional loan---and lending, not exit absorption, is the vault's }\textbf{\DIFadd{primary deployment mode}}\DIFadd{. Committed capital is not intended to sit idle awaiting exits. From the day a property is onboarded, vault capital can be drawn as secured credit against eligible token positions: an advance bounded by $\mathrm{NAV}_i \times \mathrm{LTV}_i$, where the risk-adjusted loan-to-value ratio reflects collateral quality, NAV staleness, legal enforceability of the pledge, and the default path. Underwriting is deliberately conservative: advance rates are sized against estimated }\emph{\DIFadd{wind-down value}}\DIFadd{---NAV less the disclosed impairment haircuts and liquidation costs---rather than headline NAV, so that the lender can tolerate a 12--24 month foreclosure-and-sale process and still recover principal. Illustrative initial advance rates are 40--50\% of last-verified NAV; this is a modeling parameter, not a committed term.
+}
+
+\paragraph{\DIFadd{First borrowers.}} \DIFadd{The natural first borrowers are property owners and developers rather than token investors: an owner tokenizes an asset, sells a fraction, and borrows against retained equity, or draws bridge, improvement, or construction finance against the asset interest. This matters for three reasons. First, owner and developer credit is commercial lending, generally a lighter regulatory surface than consumer credit to retail token holders (jurisdiction-specific licensing analysis is still required, including Kenya's lending regime and investor-origin rules). Second, borrower demand exists at onboarding---the vault has a paying customer from day one. Third, borrower-paid interest is the exogenous yield component that lets LP returns clear the onchain benchmark without protocol subsidy (Section~\ref{sec:lpsupply}).
+}
+
+\paragraph{\DIFadd{Relationship to sell-to-vault.}} \DIFadd{The conditional sell-to-vault mechanism described above is not displaced by credit; it is credit's }\emph{\DIFadd{liquidation machinery}} \DIFadd{and the investor's exit valve. On default, pledged tokens are seized and disposed of through the same disclosed pathways used for exits: sale to the vault at the prevailing discount, compliant secondary transfer, or the legal wind-down path (Section~\ref{sec:winddown}). One balance sheet serves both functions: deployed capital earns borrower-paid interest, while undrawn capacity doubles as capped, conditional exit support whose limits grow as the vault accumulates realized performance data.
+}
+
+\paragraph{\DIFadd{Deferred specification.}} \DIFadd{Detailed interest-rate formation, pledge perfection across the governing-entity and SPV structure, consumer-credit treatment where token investors rather than owners borrow, and liquidation auction mechanics are deferred to a dedicated credit specification and require counsel review before any live loan. The roadmap's go/no-go gates apply to the first credit draws as they do to exits.
+}
+
+\DIFaddend \section{Investor Cash-Flow Model (Gross-to-Net Waterfall)}
+\label{sec:cashflow}
+
+Investor distributions would be based on Net Operating Income, not headline rent. For a representative Nairobi satellite-town asset, the following PoC baseline is illustrative and must be replaced with actual property data before any offering:
+
+\begin{table}[h]
+\centering
+\caption{Gross-to-Net Yield Waterfall (Illustrative)}
+\label{tab:waterfall}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Component} & \textbf{Assumption} & \textbf{Note} \\
+\midrule
+Gross Rental Yield & 9.0\% & Baseline~\cite{vasilia} \\
+Property Management Fee & $-1.0\%$ & Paid to local operator \\
+Vacancy \& Arrears Reserve & $-1.5\%$ & Buffered quarterly \\
+Maintenance \& Insurance & $-1.0\%$ & Escrowed monthly \\
+Platform \& Protocol Fees & $-1.0\%$ & Compliance, oracle, ops \\
+FX Conversion (KES $\to$ USDC) & $-0.5\%$ & Stablecoin ramp friction \\
+\midrule
+\textbf{Net Distributable Yield} & \textbf{$\sim$4.0\%} & Paid pro-rata to holders \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Tranching and Loss Allocation}
+Vault LP capital may be tranched within each property-specific reserve to align different backstop buyers. The allocation, target APYs, and loss priority below are illustrative scenario inputs, not promised returns. Where tranching is used, losses are intended to be allocated junior-first across \emph{all} loss drivers tied to that property---NAV markdowns, vault purchases above realizable value, uncollectible rents, legal costs, or sale below NAV (Appendix~C).
+\begin{table}[h]
+\centering
+\caption{Illustrative Property Vault Tranching Structure}
+\label{tab:tranching}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccp{5.5cm}c@{}}
+\toprule
+\textbf{Tranche} & \textbf{Allocation} & \textbf{Loss Priority} & \textbf{Yield Source} & \textbf{Target APY} \\
+\midrule
+Senior (Class A) & 70\% & Last (first claim on property-vault capital) & Capped base rental yield from acquired property exposure & $\sim$6.0\% \\
+Junior (Class B) & 30\% & First (absorbs property-vault losses) & Residual yield + illiquidity spread from discounted exit purchases & 12--15\%+ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{The Illiquidity-Spread Mechanic}
+When an investor exits, they sell to that property's vault below last-verified NAV. This spread is \emph{not} a realized capital gain; it is an \textbf{expected illiquidity spread or mark-to-model acquisition discount}. The LP is buying discounted token exposure and bearing redemption stress. If NAV later falls, the property is impaired, exit demand overwhelms the reserve, or liquidation takes 12--24 months, the apparent spread may shrink or disappear---a risk borne first by the Junior tranche where tranching is used.
+
+\subsection{Protocol Fee Capture}
+\begin{itemize}
+    \item \textbf{Minting Fee}: 1.0\% of initial SPV tokenization value.
+    \item \textbf{Secondary Swap Fee}: 0.5\% on vault redemptions.
+    \item \DIFaddbegin \textbf{\DIFadd{Loan Origination and Servicing Fees}} \DIFadd{(with the first credit draws): origination on each ownership-backed advance and a servicing spread on outstanding balances; modeled as the earliest material recurring revenue line beyond minting because it is funded by borrower demand rather than protocol subsidy (Section~\ref{sec:credit}).
+    }\item \DIFaddend \textbf{Management Fee}: 1.0\% p.a.\ on Assets Under Tokenization, deducted before distribution.
+    \DIFaddbegin \item \textbf{\DIFadd{Availability Fee Revenue}} \DIFadd{(illustrative, later-phase): A share of the availability fee charged to LPs on committed-but-undrawn reserve capacity flows through protocol treasury or directly to the property-level fee account. The split between protocol revenue and property-level cost is a governance and structuring parameter to be determined; it is modeled as a later-phase revenue line because it is contingent on validating LP appetite and sustainable fee levels at pilot scale (Section~\ref{sec:lpsupply}).
+}\DIFaddend \end{itemize}
+A protocol P\&L and break-even AUT analysis is provided in Appendix~C.
+
+\section{Compliance Architecture}
+\label{sec:compliance}
+
+Compliance is \textbf{embedded at issuance, transfer, custody, redemption, disclosure, and fiat on/off-ramp}---not handled ``at the edges.'' Tokenized interests conferring income or profit participation are likely securities under the \emph{Howey} investment-contract test~\cite{howey}; the U.S.\ SEC has stated that a security's tokenized format does not change the application of federal securities laws~\cite{sec}. Eligibility is enforced through a combination of KYC/AML, accreditation or suitability checks where required, jurisdictional restrictions, sanctions screening, smart-contract credential checks, governing documents, and regulated onboarding. Code alone is not the compliance system. The five-layer defense-in-depth model is detailed in Appendix~B; in summary:
+
+\begin{enumerate}
+    \item \textbf{Issuance}: KYC/AML and source-of-funds at the licensed fiat chokepoint; sanctions screening; investor suitability/accreditation.
+    \item \textbf{Transfer}: Credential-gated transfers. The contract reads each party's non-transferable compliance SBT or equivalent credential (KYC, accreditation or suitability where required, jurisdiction, sanctions status); a transfer reverts if a counterparty lacks a valid credential or it has been revoked on ongoing AML monitoring~\cite{sbt,erc5192,w3c-vc}.
+    \item \textbf{Securities exemptions}: CMA private-placement exemptions (Kenya); Reg D 506(c) / FCA financial-promotion exemptions (US/UK).
+    \item \textbf{Custody}: The registered governing entity owns or controls the relevant SPV or asset-holding interests; property title is held by the local asset-holding vehicle subject to local law; protocol admin keys are held under geographically and organizationally distributed multi-sig.
+    \item \textbf{Cross-border}: IP geofencing and jurisdiction-specific solicitation limits; data handled under the Kenya Data Protection Act 2019 and GDPR where applicable.
+\end{enumerate}
+
+\section{Risk Matrix and Residual Risks}
+
+\sysname acknowledges that hard assets reduce, but do not eliminate, total-loss scenarios. Each mitigation is paired with its \textbf{residual risk}.
+
+\begin{table}[h]
+\centering
+\caption{Risk Matrix with Residual Risk After Mitigation}
+\label{tab:risk}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.2cm}p{5.5cm}p{6.5cm}@{}}
+\toprule
+\textbf{Risk Vector} & \textbf{Mitigation} & \textbf{Residual Risk (Acknowledged)} \\
+\midrule
+Title \& Land Registry & Independent title search, legal opinions, registry verification, title insurance where available. & Fraudulent titles or historical disputes may still emerge, requiring litigation that delays or reduces distributions. \\
+Oracle / Appraiser & Multi-sig NAV; appraiser rotation; two-layer circuit breaker; emergency impairment workflow. & A slow, biased, conflicted, or stale appraisal can still misprice NAV between governance interventions. \\
+Liquidity Vault Depletion & Property-specific reserves, tiered vault sizing, dynamic discounts, utilization caps, circuit breakers, tranching where appropriate. & A property vault can be depleted or never attract meaningful LP capital, leaving holders with queued exits, compliant P2P transfer where available, or wind-down. \\
+Securities / Regulatory Reclassification & Embedded compliance; CMA sandbox; jurisdiction screening; transfer restrictions; forced-buyback clauses where legally enforceable. & A regulator may reclassify the tokens, restrict distribution, require licensing, or impose costs that impair economics or force wind-down. \\
+Operator / Property Manager & Segregated accounts, SLAs, replacement rights, audits. & Operator insolvency or mismanagement can disrupt rent collection and maintenance. \\
+Stablecoin Depeg / FX & Approved stablecoin list, diversification, local reserves, FX policy. & Severe depeg or Kenyan capital controls can delay or reduce KES$\to$USDC conversion value. \\
+Smart-Contract Exploit & Independent audits, formal verification of critical functions, bug bounty, multi-sig controls, emergency pause. & Zero-day exploits, integration bugs, bridge/custody failures, or governance-key compromise remain possible. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Limitations}
+\label{sec:limitations}
+
+This paper is a protocol and legal-architecture proposal. It does not establish product-market fit, regulatory approval, enforceability in any specific jurisdiction, realized investor demand, or the performance of any property. The liquidity model, reserve ratios, yield waterfall, tranche APYs, exit discounts, utilization thresholds, and break-even analysis are illustrative deterministic scenario analysis, not predictive modeling and not a return guarantee. Before any live offering, the structure requires legal opinions, regulatory engagement, property-specific underwriting, audited smart contracts, regulated onboarding partners, and pilot data validating investor demand, LP appetite, exit behavior, and operating costs. \DIFaddbegin \DIFadd{LP demand remains the key unvalidated assumption on the supply side of the vault: availability-fee levels sufficient to clear onchain benchmarks, and the depth of institutional appetite for permissioned RWA vault positions in a Kenya single-asset structure, are open empirical questions that only pilot data can answer.
+}\DIFaddend 
+
+\section{Hard-Asset Recovery and Wind-Down Mechanism}
+\label{sec:winddown}
+
+\sysname tokens are intended to represent enforceable economic and, where applicable, governance rights in the registered governing entity and associated SPV or asset-holding structure, as defined by the operating agreement, offering documents, smart-contract rules, and applicable law. This hard-asset linkage \textbf{reduces protocol-collapse risk}---it does not deliver ``zero'' loss risk. A property-backed SPV can still suffer severe or total impairment through fraud, title defect, senior debt or tax claims, expropriation, casualty, litigation cost, or forced-sale loss.
+
+\paragraph{Wind-down sequence.} If property-specific secondary liquidity is exhausted: (1) protocol-backed redemptions for that property are paused; (2) the governing entity or SPV initiates the predefined wind-down process if the quorum, token-balance threshold, supermajority, unanimous approval, or other governance standard in the operating agreement is satisfied and the action is legally permitted; (3) the property or asset-holding interest is sold on the traditional market (in emerging markets this can take \textbf{12--24 months}, explicitly priced into the Junior tranche); (4) proceeds, net of creditor priority and liquidation costs, are distributed to verified token holders recognized under the governing documents and applicable law. The LP's worst-case outcome is not merely reduced yield: it is ownership of an illiquid, potentially impaired token exposure---or, in severe impairment cases, a partial or total loss.
+
+\section{Implementation Roadmap and Go/No-Go Metrics}
+
+\begin{itemize}
+    \item \textbf{Phase 1 --- Foundation (Months 1--3)}: Seek CMA Regulatory Sandbox approval; obtain independent legal opinions on Wyoming DAO LLC, SPV structure, token classification, custody, transfer restrictions, and wind-down enforceability; complete third-party smart-contract audits; define narrow accredited/sophisticated investor eligibility; publish the initial property-vault tiering framework.
+    \item \textbf{Phase 2 --- Pilot Launch (Months 4--9)}: If authorized, tokenize 1--2 Nairobi satellite-town properties (target AUM $\sim$\$500K); assign each property a vault configuration; onboard initial institutional Junior LPs to those specific reserves; test the rent-to-USDC distribution loop and conditional redemption mechanics\DIFaddbegin \DIFadd{; execute the first conservative-LTV ownership-backed credit draws (owner/developer borrowers) once legal opinions on pledge enforceability are in place (Section~\ref{sec:credit})}\DIFaddend .
+    \item \textbf{Phase 3 --- Evaluation \& Scale (Months 10--18+)}: Evaluate realized exit demand by property; adjust reserve sizing and discount schedules; transition toward a decentralized oracle network; expand to adjacent corridors (Nigeria, UAE) only where legal structure and LP appetite support asset-level backstops.
+    \item \textbf{Go/No-Go (Phase 2 $\to$ 3)}: (1) zero critical compliance breaches or regulatory interventions; (2) each pilot property maintains its disclosed reserve and utilization thresholds in normal operation; (3) exit pricing and disclosures make clear that liquidity is conditional, property-specific, and not guaranteed; (4) net yield within $\pm 1\%$ of the projected $\sim$4.0\% baseline.
+\end{itemize}
+
+\section{Conclusion}
+
+\sysname does not pretend real estate is a hyper-liquid crypto asset. The proposed protocol does not guarantee liquidity; it offers conditional, property-specific, reserve-backed exit support subject to governance, reserve sufficiency, utilization limits, compliance checks, and circuit breakers. Some assets may support deep backstop interest, while others may have thin liquidity or rely primarily on wind-down.
+
+That constraint is part of the design. \sysname respects the physical realities of the asset class---episodic valuation, hard-asset collateral, local operational partners, and 12--24 month liquidation horizons---while using programmable settlement, property-level reserves, and residual-risk disclosure to make illiquidity visible and priced. Beginning with a controlled Kenya diaspora PoC, the goal is not to erase real-estate illiquidity, but to make compliant fractional ownership more operationally credible.
+
+\appendix
+\section{Smart Contract Architecture and State Machines}
+\label{app:protocol}
+
+This appendix specifies the on\DIFdelbegin \DIFdel{-}\DIFdelend chain components referenced in the core paper: access-control roles, the credential-gated token interface, the property-specific liquidity-vault interface, the NAV oracle interface, the SPV lifecycle, and protocol invariants. Interfaces are \DIFaddbegin \DIFadd{presented as }\DIFaddend Solidity-style pseudocode \DIFaddbegin \DIFadd{for readability against the cited ERC standards}\DIFaddend ; the design is chain-agnostic and admits equivalent implementations on other smart-contract runtimes. The \DIFaddbegin \DIFadd{production target is Stellar's Soroban runtime, where each interface maps to a Rust-based Soroban contract with equivalent semantics: credential checks, transfer gating, vault accounting, and NAV publication are expressible as Soroban contract invocations and persistent storage entries. The }\DIFaddend standards references were checked against ERC-5192's official EIP text and ERC-3643 documentation before inclusion~\cite{erc5192,erc3643std}.
+
+\subsection{Access-Control Roles}
+
+\begin{table}[h]
+\centering
+\caption{Appendix A: Access-Control Roles}
+\label{tab:appendixroles}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{3.2cm}p{4.0cm}p{7.2cm}@{}}
+\toprule
+\textbf{Role} & \textbf{Holder} & \textbf{Powers} \\
+\midrule
+\texttt{DEFAULT\_ADMIN} & Distributed multi-sig (illustrative 3-of-5) & Role assignment and timelocked contract-upgrade authorization. \\
+\texttt{NAV\_ORACLE} & \sysname plus licensed appraiser multi-sig & Push quarterly NAV and submit emergency impairment proposals. \\
+\texttt{COMPLIANCE\_ADMIN} & Legal counsel, governing-entity representative, and compliance officer multi-sig & Issue or revoke compliance credentials and trigger legally authorized forced transfers. \\
+\texttt{VAULT\_MANAGER} & Vault governance for the relevant property & Set discount and utilization parameters within disclosed bounds; pause redemptions for that property. \\
+\texttt{LIFECYCLE} & Automated keeper or operations multi-sig & Trigger scheduled distributions and lifecycle transitions. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent No single key should hold unilateral control over funds, NAV, compliance, or upgrades. The 3-of-5 threshold is an initial governance assumption, not a claim that this is the only acceptable production threshold.
+
+\subsection{Compliance Credential Interface}
+
+Compliance is enforced by non-transferable credentials rather than a contract-local allowlist. ERC-5192 provides minimal lock semantics for non-transferable NFTs; ERC-3643 demonstrates the broader permissioned-token pattern for regulated assets~\cite{erc5192,erc3643std}. Each verified wallet holds a credential; the security token reads it at transfer time.
+
+\begin{verbatim}
+interface IComplianceCredential {
+    struct Credential {
+        uint8   kycTier;        // 0 = none, 1 = basic, 2 = enhanced
+        bool    accredited;     // accredited/sophisticated investor flag
+        bytes2  jurisdiction;   // ISO-3166 country code
+        uint64  expiry;         // credential expiry timestamp
+        bool    sanctioned;     // blocks all transfers if true
+    }
+
+    function credentialOf(address holder)
+        external view returns (Credential memory);
+    function isValid(address holder)
+        external view returns (bool);
+    function issue(address to, Credential calldata c) external;
+    function revoke(address holder) external;
+}
+\end{verbatim}
+
+\subsection{Credential-Gated Security Token}
+
+\begin{verbatim}
+interface ISettleyToken {
+    function navOracle() external view returns (address);
+    function compliance() external view returns (IComplianceCredential);
+    function propertyVault() external view returns (address);
+
+    // Reverts unless both parties hold valid credentials.
+    function transfer(address to, uint256 amount)
+        external returns (bool);
+
+    // Compliance-driven involuntary transfer,
+    // only where authorized by governing documents and law.
+    function forceTransfer(address from, address to, uint256 amount)
+        external;
+}
+
+// Transfer invariant:
+// require(compliance.isValid(msg.sender) && compliance.isValid(to));
+\end{verbatim}
+
+\subsection{NAV Oracle Interface}
+
+\begin{verbatim}
+interface INavOracle {
+    function nav(address property) external view returns (uint256);
+    function lastUpdate(address property) external view returns (uint64);
+    function isStale(address property) external view returns (bool);
+
+    function pushNav(address property, uint256 newNav) external;
+    function emergencyImpairment(
+        address property,
+        uint256 newNav,
+        bytes calldata proof
+    ) external;
+}
+\end{verbatim}
+
+\noindent Ordinary NAV updates are bounded by the disclosed quarterly threshold. Emergency impairment bypasses the ordinary bound only through governance approval, appraiser confirmation, and enhanced disclosure.
+
+\subsection{Property-Specific Liquidity Vault Interface}
+
+\begin{verbatim}
+interface IPropertyLiquidityVault {
+    function propertyId() external view returns (bytes32);
+    function reserve() external view returns (uint256);
+    function tokenizedNav() external view returns (uint256);
+    function utilization() external view returns (uint256);
+    function state() external view returns (VaultState);
+
+    function quoteExit(address holder, uint256 amount)
+        external view returns (uint256 payout, uint256 discountBps);
+    function exit(uint256 amount) external returns (uint256 payout);
+    function depositLP(uint256 amount, Tranche t) external;
+    function withdrawLP(uint256 amount, Tranche t) external;
+}
+
+enum VaultState { Normal, Stressed, CircuitBreaker, Paused, WindDown }
+enum Tranche    { Senior, Junior }
+\end{verbatim}
+
+\noindent The discount is property-specific: \texttt{discountBps = d\_base[property] + d\_util[property] + d\_stale[property]}. LP capital committed to one vault does not back unrelated properties unless the offering documents explicitly create a shared property cohort.
+
+\subsection{SPV Lifecycle}
+
+\begin{enumerate}
+    \item \textbf{Formation}: Registered governing entity and property SPV or asset-holding structure formed, title verified, legal-wrapper hash published on\DIFdelbegin \DIFdel{-}\DIFdelend chain .
+    \item \textbf{Tokenised}: Tokens minted to eligible direct purchasers, compliance credentials issued, and property vault configured or disclosed as wind-down-only.
+    \item \textbf{Operating}: Rent collected, reserves deducted, and net distributions paid.
+    \item \textbf{NAV Update}: Quarterly appraisal update, subject to ordinary bounds.
+    \item \textbf{Property Exit}: Eligible holder sells to that property's vault at the quoted discount.
+    \item \textbf{Appraiser Fallback}: If NAV is stale beyond the disclosed period, a conservative haircut applies until updated.
+    \item \textbf{Circuit Breaker}: Utilization breach pauses protocol-backed exits for that property and triggers review.
+    \item \textbf{Wind-Down}: If reserve capacity is exhausted and no replenishment is available, governance and legal processes may trigger sale.
+    \item \textbf{Final Distribution}: Sale proceeds are distributed to verified token holders recognized under the governing documents after creditor priority, taxes, and liquidation costs.
+\end{enumerate}
+
+\subsection{Protocol Invariants}
+
+\begin{itemize}
+    \item \textbf{Compliance}: No token balance may move to or from a wallet lacking a valid, unrevoked credential except through legally authorized compliance actions.
+    \item \textbf{Solvency}: \texttt{exit()} reverts rather than paying from a negative reserve balance.
+    \item \textbf{Property scoping}: A property vault can only buy tokens of its assigned SPV or disclosed property cohort.
+    \item \textbf{Reserve signalling}: When a property's reserve falls below its disclosed floor, the vault must report \texttt{Stressed} or stricter.
+    \item \textbf{NAV bound}: Ordinary NAV pushes must respect the disclosed update bounds unless routed through emergency impairment.
+    \item \textbf{Loss priority}: Where tranching is used, vault losses reduce Junior capital before Senior capital.
+    \item \textbf{Conservation}: Token balances equal total minted supply minus burned balances; distributions cannot exceed received net cashflow.
+    \item \textbf{No unilateral control}: Privileged mutations require the relevant multi-sig or governance process.
+\end{itemize}
+
+\subsection{Auditability and Events}
+
+Every privileged action emits an event such as \texttt{NavPushed}, \texttt{ImpairmentDeclared}, \texttt{CredentialIssued}, \texttt{CredentialRevoked}, \texttt{ForcedTransfer}, \texttt{VaultConfigured}, \texttt{StateChanged}, and \texttt{Distribution}. The purpose is to provide an immutable audit trail for regulators, the governing entity, LPs, and investors.
+
+\section{Wyoming DAO LLC Legal Wrapper and Compliance Architecture}
+\label{app:legal}
+
+This appendix describes the contemplated legal wrapper. It is not a legal opinion. Wyoming DAO LLC assumptions were checked against the Wyoming DAO Supplement and Wyoming Secretary of State materials~\cite{wyodao,wyososdao,wyodaoarticles}. The Kenya regulatory-sandbox, private-offer, land-registry, and data-protection assumptions were checked against Kenya Law, CMA guidance, and ArdhiSasa public materials~\cite{kenyacompanies,capmarketsact,cmasandbox,ardhisasa,kenyadpa}. U.S. and UK distribution assumptions were checked against SEC Rule 506(c) and FCA financial-promotion materials~\cite{sec506c,fca}.
+
+\subsection{Wyoming DAO LLC Governing Entity}
+
+The contemplated structure uses a registered Wyoming DAO LLC or similar recognized legal entity as the legal person. Wyoming's DAO Supplement defines a decentralized autonomous organization as a limited liability company organized under that chapter, and Wyoming Secretary of State materials require DAO LLC filings to identify the DAO status and the smart contract used to manage, facilitate, or operate the DAO~\cite{wyodao,wyososdao}. The legal person is therefore the registered entity, not the code. The smart contract is the governance, execution, registry, transfer, and compliance layer.
+
+The Wyoming DAO LLC's articles of organization, operating agreement, offering documents, and smart-contract identifiers should define the relationship between token balances, membership or economic interests, governance rights, transfer restrictions, distributions, forced-transfer rights, and dissolution or wind-down procedures. Wyoming law permits the articles, operating agreement, and smart contracts to define transferability, voting rights, withdrawal, distributions, and dissolution mechanics, subject to the statute and other applicable law~\cite{wyodao}. The proposed structure uses that flexibility to make sale and wind-down thresholds explicit governance rules rather than implied property-law rules.
+
+\subsection{Asset-Holding SPV}
+
+Each property is held through a jurisdiction-appropriate SPV or asset-holding structure. For a Kenya PoC, this may be a Kenyan private limited company registered under the Companies Act, 2015, with property title registered through Kenyan land-registry processes and ArdhiSasa where applicable~\cite{kenyacompanies,ardhisasa}. The Wyoming DAO LLC would own or control the relevant SPV or asset-holding interests, subject to local law, tax structuring, exchange-control rules, securities regulation, and enforceable transaction documents.
+
+Eligible investors purchase tokens directly if they satisfy the offering requirements. Those tokens are intended to represent tokenized economic and, where applicable, governance rights defined in the Wyoming DAO LLC operating agreement and offering documents. The structure does not assume by default that a trustee, nominee, or custodian holds SPV shares for token holders. A trustee, custodian, escrow agent, or nominee may still be used as an optional jurisdiction-specific service provider if local law, banking, custody, or title mechanics require it, but that is an implementation choice rather than the default ownership model.
+
+\subsection{Token-Holder Recognition and Insolvency Remoteness}
+
+The intended legal wrapper incorporates blockchain state by reference for token-holder recognition, subject to compliance credentials, the operating agreement, statutory records where required, and applicable law:
+
+\begin{quote}
+The recognized holder of tokenized economic and, where applicable, governance rights at any given time is the verified natural person or legal entity holding the corresponding tokens, as recorded on the relevant blockchain at the latest confirmed block height, subject to the operating agreement, offering documents, transfer restrictions, compliance credentials, statutory records where required, and applicable law.
+\end{quote}
+
+Code alone does not replace statutory records. The on\DIFdelbegin \DIFdel{-}\DIFdelend chain ledger is intended to be incorporated by reference into the legal documents and reconciled with off-chain records when required. Bankruptcy-remoteness is an objective, not an absolute guarantee. The structure should include restricted-purpose provisions, limits on external debt, segregated accounts, non-commingling covenants, independent oversight, and contractual non-petition language where enforceable. Residual risk remains: courts, creditors, tax authorities, title claimants, or insolvency officials can still impair recovery.
+
+\subsection{Forced Buyback for Non-Compliant Holders}
+
+To maintain securities exemptions and sanctions compliance, the governing documents should reserve a narrow forced-transfer, forced-redemption, or forced-buyback right for non-compliant holders where legally enforceable. This right should be disclosed and tied to objective triggers such as failed KYC/AML refresh, sanctions designation, prohibited jurisdiction status, or attempted transfer to an unverified wallet.
+
+Execution requires both smart-contract authority and legal authority. The contract may transfer tokens to escrow or burn and reissue to a compliant account, but the economic settlement must follow the subscription agreement and applicable law. A last-verified NAV less an administrative penalty is an illustrative mechanism only; enforceability and penalty limits require counsel review.
+
+\subsection{Sale and Wind-Down Control}
+
+Sale, liquidation, merger, refinancing, or other major asset actions are controlled by the quorum, supermajority, unanimous approval, or token-balance thresholds defined in the operating agreement and enforced by the smart contract where technically feasible. If the design intends a high-control threshold for sale of the SPV or property, that threshold should be presented as a governance rule and contractual restriction, not as a universal rule of legal ownership. All such actions remain subject to local property law, entity law, creditor rights, tax claims, and court or regulator intervention.
+
+\subsection{Five-Layer Compliance Architecture}
+
+\begin{enumerate}
+    \item \textbf{Fiat chokepoint KYC/AML}: Customer due diligence, enhanced due diligence, sanctions screening, and source-of-funds checks occur before capital enters the SPV.
+    \item \textbf{On\DIFdelbegin \DIFdel{-}\DIFdelend chain credential gating}: Verified wallets receive non-transferable compliance credentials; token transfers, mints, and redemptions fail if credentials are missing, expired, revoked, or jurisdictionally invalid.
+    \item \textbf{Securities exemptions}: Kenya private-offer treatment is assessed under the Capital Markets framework, including the 2023 public-offer regulations that define private offers under specified conditions~\cite{capmarketsact}. U.S. offerings may rely on Rule 506(c) only if all purchasers are accredited investors and reasonable verification steps are taken~\cite{sec506c}.
+    \item \textbf{Custody and key controls}: Legal title is held away from the development team; smart-contract administrative keys are split across independent parties.
+    \item \textbf{Cross-border solicitation limits}: The interface applies jurisdictional gating and financial-promotion controls. UK-facing communications must be assessed under the FCA financial-promotion regime where applicable~\cite{fca}.
+\end{enumerate}
+
+\section{Formal Economic Model and Stress Simulations}
+\label{app:economic}
+
+This appendix formalizes the economics asserted in the core paper and subjects them to deterministic scenario analysis. All figures are illustrative and derived from the stated parameters; they are a model, not a forecast. The arithmetic has been checked for internal consistency. The conclusion is conservative: a 15\% property reserve supports routine idiosyncratic exits, not correlated panic.
+
+\subsection{Reference Property SPV and Parameters}
+
+\begin{table}[h]
+\centering
+\caption{Appendix C: Reference Property-Vault Parameters}
+\label{tab:appendixparams}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Base Value} \\
+\midrule
+Tokenized property SPV NAV & $NAV_i$ & \$1{,}000{,}000 \\
+Property liquidity reserve & $R_i$ & 15\% of NAV = \$150{,}000 \\
+Senior tranche & --- & 70\% of $R_i$ = \$105{,}000 \\
+Junior tranche & --- & 30\% of $R_i$ = \$45{,}000 \\
+Base exit discount & $d_{\text{base},i}$ & 5\% \\
+Utilization penalty & $d_{\text{util},i}$ & +0.5\% per 10\% of reserve consumed \\
+Staleness penalty & $d_{\text{stale},i}$ & +1\% if NAV $>$ 90 days old \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Utilization is cumulative discounted redemption payouts divided by that property's reserve over a rolling 30-day window. The illustrative state machine triggers are: Normal below 30\%, Stressed from 30--60\%, and Circuit Breaker above 60\%.
+
+\subsection{Liquidity Stress: Simultaneous Exit Demand}
+
+\begin{table}[h]
+\centering
+\caption{Appendix C: Exit-Demand Stress for a 15\% Property Reserve}
+\label{tab:appendixstress}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}p{2.5cm}p{2.2cm}p{3.0cm}p{2.8cm}p{6.0cm}@{}}
+\toprule
+\textbf{Exit Demand} & \textbf{Face Value} & \textbf{Reserve Consumed} & \textbf{Ending State} & \textbf{Outcome} \\
+\midrule
+10\% of NAV & \$100{,}000 & $\sim$\$94{,}000, or 63\% of $R_i$ & Circuit Breaker & A material portion clears at a 5--8\% discount; once the 60\% utilization threshold is crossed, remaining protocol-backed exits pause pending replenishment or review. \\
+30\% of NAV & \$300{,}000 & Exceeds $R_i$ & Depleted & Reserve is exhausted at roughly \$150{,}000 of payouts; remaining demand is queued, routed to compliant P2P where available, or reviewed for wind-down. \\
+60\% of NAV & \$600{,}000 & Far exceeds $R_i$ & Wind-Down Likely & Only a minority of demand can be filled; legal wind-down may be triggered, with sale proceeds distributed after creditor priority and costs. \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent With a 15\% reserve, even a 10\% NAV exit wave can reach the circuit breaker before fully clearing. This is why the core paper describes liquidity as conditional.
+
+\subsection{Reserve-Ratio Sensitivity}
+
+\begin{table}[h]
+\centering
+\caption{Appendix C: Reserve-Ratio Sensitivity}
+\label{tab:appendixreserves}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Reserve Ratio} & \textbf{10\% Exit} & \textbf{30\% Exit} \\
+\midrule
+15\% & Circuit breaker, roughly 63\% utilization & Depleted \\
+25\% & Stressed, roughly 38\% utilization, fully filled & Partial fill, roughly 83\% of demand \\
+35\% & Normal, roughly 27\% utilization, fully filled & Stressed, fully filled \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Higher reserves improve exit capacity but reduce deployed-capital efficiency. The PoC baseline uses 15\% only as an explicit starting assumption.
+
+\subsection{NAV Decline and Tranche Loss Waterfall}
+
+Assume the property vault deploys its full \$150{,}000 reserve into token inventory at an average 6\% discount to NAV. If NAV subsequently declines by $D$, the effective loss is $\max(0, D - 6\%) \times R_i$. Losses are absorbed junior-first.
+
+\begin{table}[h]
+\centering
+\caption{Appendix C: NAV Decline Loss Waterfall}
+\label{tab:appendixloss}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{NAV Decline} & \textbf{Effective Vault Loss} & \textbf{Junior} & \textbf{Senior} \\
+\midrule
+0\% & \$0 & Intact & Intact \\
+5\% & \$0 & Intact & Intact \\
+10\% & \$6{,}000 & $-13.3\%$ & Intact \\
+20\% & \$21{,}000 & $-46.7\%$ & Intact \\
+40\% & \$51{,}000 & Wiped, plus \$6{,}000 overflow & $-5.7\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The 30\% Junior tranche absorbs NAV declines up to roughly 36\% in this stylized setup: the 6\% acquisition cushion plus the 30\% Junior capital buffer.
+
+\subsection{Net Yield Sensitivity to Vacancy}
+
+From the gross-to-net waterfall, fixed deductions are management (1.0\%), maintenance and insurance (1.0\%), platform/protocol fees (1.0\%), and FX conversion (0.5\%), or 3.5\% total. With a 9.0\% gross rental yield:
+
+\[
+\text{Net Yield} = 9.0\% - 3.5\% - v = 5.5\% - v
+\]
+
+\begin{table}[h]
+\centering
+\caption{Appendix C: Vacancy and Arrears Sensitivity}
+\label{tab:appendixvacancy}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textbf{Actual Vacancy/Arrears Cost} & \textbf{Net Distributable Yield} \\
+\midrule
+0\% & 5.5\% \\
+1.5\% & 4.0\% \\
+5\% & 0.5\% \\
+10\% & $-4.5\%$ \\
+20\% & $-14.5\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Net yield turns negative once vacancy and arrears exceed roughly 5.5\%. This supports conservative underwriting and disclosure that headline gross rental yield is not the investor's net return.
+
+\subsection{Protocol P\&L and Break-Even AUT}
+
+Recurring revenue is modeled as a 1.0\% annual management fee plus a 0.5\% secondary swap fee on annual redemption turnover. If annual turnover is 20\% of AUT, secondary fee revenue equals $0.5\% \times 20\% = 0.1\%$ of AUT. Recurring revenue is therefore approximately 1.1\% of AUT. Minting fees are one-time and excluded from recurring break-even.
+
+\[
+1.1\% \times AUT = \$300{,}000
+\quad \Rightarrow \quad
+AUT \approx \$27.3\text{M}
+\]
+
+\noindent The PoC is therefore structurally subsidized if target AUT remains in the \$0.5--2.5M range. Sustainability requires scale, lower fixed costs, additional recurring revenue, or an explicit subsidy period.
+
+\subsection{Limitations}
+
+\begin{itemize}
+    \item This is deterministic scenario analysis, not Monte Carlo simulation.
+    \item The model assumes the property vault's acquired inventory equals the full reserve; in practice inventory may accumulate gradually.
+    \item Yield, vacancy, discount, utilization, and cost assumptions are illustrative PoC parameters to be replaced with realized pilot data before Phase 2 investor representations.
+    \item Stablecoin depeg, FX controls, title disputes, legal costs, and correlated redemption behavior require further modeling.
+\end{itemize}
+
+\begin{thebibliography}{99}
+
+\bibitem{savills} Savills World Research. \emph{Total Value of Global Real Estate}. (Estimate of global real-estate value at USD 300--380 trillion.)
+
+\bibitem{worldbank} World Bank. \emph{Global Findex Database} --- financial inclusion and access to investment products.
+
+\bibitem{commonwealth} Commonwealth Secretariat. \emph{Kenya's Diaspora Investment Strategy} (citing Central Bank of Kenya, 2025): remittances to Kenya reached USD 4.945 billion in 2024, up from USD 4.190 billion in 2023.
+
+\bibitem{cbk} Central Bank of Kenya. \emph{Diaspora Remittances} --- monthly formal-channel remittance statistics. \url{https://www.centralbank.go.ke/diaspora-remittances/}
+
+\bibitem{knbs} Kenya National Bureau of Statistics (KNBS), Central Bank of Kenya, and FSD Kenya. \emph{2025 Remittances Household Survey} --- remittance channels, costs, and end uses.
+
+\bibitem{vasilia} Vasilia Africa. \emph{Nairobi Residential Yields Report} (2025) --- 8--10\% gross yields in satellite towns. (Founder-supplied source; to be independently verified by submarket, asset class, and net of expenses.)
+
+\bibitem{bowmans} Bowmans. \emph{The Capital Markets Authority Regulatory Sandbox} --- limited-scale testing environment for capital-markets innovation in Kenya.
+
+\bibitem{kenyalegal} Kenya-focused legal commentary on tokenized real-estate vehicles: classification uncertainty (securities, virtual assets, or both) and recommended governance, AML/CFT, custody, disclosure, and licensing frameworks.
+
+\bibitem{sec} U.S.\ Securities and Exchange Commission. Statement on tokenized securities: the tokenized format of a security does not change the application of the federal securities laws (2025).
+
+\bibitem{sbt} Weyl, E.~G., Ohlhaver, P., and Buterin, V. \emph{Decentralized Society: Finding Web3's Soul.} SSRN Working Paper, May 2022. \url{https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4105763}
+
+\bibitem{erc5192} ERC-5192: Minimal Soulbound NFTs. Ethereum Improvement Proposals. \url{https://eips.ethereum.org/EIPS/eip-5192}
+
+\bibitem{erc3643std} ERC-3643 Association. \emph{ERC-3643: Permissioned Token Standard for RWA Tokenization.} \url{https://www.erc3643.org/}
+
+\bibitem{w3c-vc} World Wide Web Consortium (W3C). \emph{Verifiable Credentials Data Model.} W3C Recommendation. \url{https://www.w3.org/TR/vc-data-model/}
+
+\bibitem{w3c-did} World Wide Web Consortium (W3C). \emph{Decentralized Identifiers (DIDs) v1.0.} W3C Recommendation, 2022. \url{https://www.w3.org/TR/did-core/}
+
+\bibitem{capmarketsact} Republic of Kenya. \emph{Capital Markets Act}, Cap.\ 485A, Laws of Kenya. (Defines ``securities'' and the CMA's licensing authority.) \url{http://kenyalaw.org/}
+
+\bibitem{cmasandbox} Capital Markets Authority (Kenya). \emph{Regulatory Sandbox Policy Guidance Note}, 2019. \url{https://www.cma.or.ke/}
+
+\bibitem{kenyacompanies} Republic of Kenya. \emph{Companies Act, No.\ 17 of 2015.} (Governs incorporation of the property-holding SPV.) \url{http://kenyalaw.org/}
+
+\bibitem{kenyadpa} Republic of Kenya. \emph{Data Protection Act, No.\ 24 of 2019.} \url{http://kenyalaw.org/}
+
+\bibitem{ardhisasa} Government of Kenya, Ministry of Lands and Physical Planning / National Land Commission. \emph{ArdhiSasa National Land Information Management System.} \url{https://ardhisasa.lands.go.ke/}
+
+\bibitem{wyodao} State of Wyoming. \emph{Wyoming Decentralized Autonomous Organization Supplement}, W.S. 17-31-101 et seq. \url{https://wyoleg.gov/NXT/gateway.dll/Statutes%2F2021%20Titles%2F879%2F1045%2F1046}
+
+\bibitem{wyososdao} Wyoming Secretary of State. \emph{Decentralized Autonomous Organization (DAO): Frequently Asked Questions}. \url{https://sos.wyo.gov/Business/Docs/DAOs_FAQs.pdf}
+
+\bibitem{wyodaoarticles} Wyoming Secretary of State. \emph{DAO LLC Articles of Organization Instructions}. \url{https://sos.wyo.gov/Forms/Business/LLC/DAOLLC-ArticlesOrganization.pdf}
+
+\bibitem{howey} \emph{SEC v.\ W.\ J.\ Howey Co.}, 328 U.S.\ 293 (1946). (The ``investment contract'' test.)
+
+\bibitem{regd} U.S.\ Securities and Exchange Commission. \emph{Rule 506(c) of Regulation D}, 17 C.F.R.\ \S\,230.506(c). (General solicitation limited to verified accredited investors.)
+
+\bibitem{sec506c} U.S.\ Securities and Exchange Commission. \emph{General Solicitation --- Rule 506(c).} \url{https://www.sec.gov/resources-small-businesses/exempt-offerings/general-solicitation-rule-506c}
+
+\bibitem{fca} Financial Conduct Authority (UK). \emph{Guidance on Cryptoassets} (PS19/22), 2019; and \emph{Cryptoasset Financial Promotions Regime} (PS23/6), 2023.
+
+\bibitem{mica} European Union. \emph{Regulation (EU) 2023/1114 on Markets in Crypto-Assets (MiCA)}, OJ L 150, 9 June 2023.
+
+\bibitem{vara} Virtual Assets Regulatory Authority (Dubai, UAE). \emph{Virtual Assets and Related Activities Regulations}, 2023. \url{https://www.vara.ae/}
+
+\bibitem{mckinsey} McKinsey \& Company. \emph{From ripples to waves: The transformational power of tokenizing assets.} 2024.
+
+\bibitem{oecd} OECD. \emph{The Tokenisation of Assets and Potential Implications for Financial Markets.} OECD Blockchain Policy Series, 2020.
+
+\bibitem{bis} Bank for International Settlements. \emph{Annual Economic Report 2023}, Ch.\ III: ``Blueprint for the future monetary system'' (tokenisation and the unified ledger).
+
+\bibitem{guardian} Monetary Authority of Singapore (MAS). \emph{Project Guardian} --- industry pilots on asset tokenization. \url{https://www.mas.gov.sg/}
+
+\bibitem{ukdss} Bank of England and Financial Conduct Authority (UK). \emph{Digital Securities Sandbox (DSS).} 2024. \url{https://www.fca.org.uk/}
+
+\bibitem{caymanregistry} Cayman Islands General Registry. \emph{Segregated Portfolio Company.} \url{https://www.ciregistry.ky/companies-register/types-of-companies/segregated-portfolio-company/}
+
+\bibitem{aspencoin} Elevated Returns / Templum. \emph{Aspen Coin --- St.\ Regis Aspen Resort security token offering} (Reg D / Reg S), 2018. (Widely reported to have had limited secondary-market trading; primary filings on SEC EDGAR.)
+
+\bibitem{realt} RealT. \emph{Fractional U.S.\ rental-property tokens.} \url{https://realt.co/} (Company source; secondary liquidity is AMM-based and shallow.\DIFaddbegin \DIFadd{)
+}
+
+\bibitem{morpho} \DIFadd{Morpho Labs. }\emph{\DIFadd{Morpho Blue: Isolated Lending Markets and Curator Architecture.}} \url{https://morpho.org/} \DIFadd{(Onchain credit protocol allowing third-party curators such as Gauntlet and Steakhouse to allocate depositor capital market-by-market against specific collateral, without shared pool exposure.)
+}
+
+\bibitem{apolomorpho} \DIFadd{Securitize / Apollo Global Management. }\emph{\DIFadd{Apollo ACRED tokenized credit fund on Morpho via sToken compliance wrapper}} \DIFadd{(2025). Permissioned Morpho market allowing qualified investors to use tokenized Apollo credit-fund shares as collateral, with KYC-gated depositor access enforced through Securitize's sToken wrapper. (See Morpho and Securitize public announcements, 2025.)
+}
+
+\bibitem{fasanara} \DIFadd{Fasanara Capital. }\emph{\DIFadd{mF-ONE onchain note}} \DIFadd{(2025). Tokenized note instrument combining an onchain instrument with a permissioned, KYC-gated deposit structure for qualified investors. (See Fasanara Capital public announcements, 2025.}\DIFaddend )
+
+\end{thebibliography}
+
+\end{document}

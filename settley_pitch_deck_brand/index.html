@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settley Brand Deck - Stellar x CV Labs</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="deck" aria-label="Settley brand deck for Stellar x CV Labs">
+    <section class="slide title active" id="slide-1">
+      <div class="topbar">
+        <span>Settley</span>
+        <span>Stellar x CV Labs</span>
+      </div>
+      <div class="title-grid">
+        <div>
+          <p class="eyebrow">Conditional RWA liquidity</p>
+          <h1>Stellar-native vaults for illiquid ownership.</h1>
+          <p class="lead">Settley turns tokenized asset interests into conditional exit liquidity, ownership-backed credit, and auditable settlement infrastructure.</p>
+        </div>
+        <div class="vault-card" aria-label="Asset-specific vault diagram">
+          <div class="vault-head">Soroban asset vault</div>
+          <div class="vault-row">
+            <span>Verified asset</span>
+            <strong>Tokenized interest</strong>
+          </div>
+          <div class="vault-row">
+            <span>Committed LP capacity</span>
+            <strong>Conditional liquidity</strong>
+          </div>
+          <div class="vault-row">
+            <span>Stellar settlement</span>
+            <strong>Stablecoin payout</strong>
+          </div>
+        </div>
+      </div>
+      <p class="footer-note">Application deck | June 2026</p>
+    </section>
+
+    <section class="slide" id="slide-2">
+      <div class="topbar"><span>01 / Problem</span><span>Representation is not liquidity</span></div>
+      <div class="split">
+        <div>
+          <p class="eyebrow">The gap</p>
+          <h2>Tokenization solved the record. It did not solve the exit.</h2>
+          <p class="body">A token can show who owns an asset. It does not create a buyer, a current valuation, a compliant transfer path, or a recovery process when liquidity fails.</p>
+        </div>
+        <div class="stack">
+          <div class="status danger"><span>Missing</span><strong>Standing buyer</strong><p>Most RWA tokens still depend on thin marketplace demand.</p></div>
+          <div class="status danger"><span>Missing</span><strong>Current price</strong><p>Physical assets use episodic valuation, not continuous crypto pricing.</p></div>
+          <div class="status danger"><span>Missing</span><strong>Recovery path</strong><p>When liquidity fails, code still needs enforceable asset-level process.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-3">
+      <div class="topbar"><span>02 / Thesis</span><span>Conditional by design</span></div>
+      <p class="eyebrow">Settley thesis</p>
+      <h2>Illiquidity is a risk to price, not a defect to hide.</h2>
+      <div class="principle-grid">
+        <div><span>01</span><strong>Asset-specific</strong><p>Liquidity is scoped to one asset or cohort, not pooled into a fake universal promise.</p></div>
+        <div><span>02</span><strong>NAV-anchored</strong><p>Exit and credit quotes use stale-but-verifiable NAV, discounts, and haircuts.</p></div>
+        <div><span>03</span><strong>Compliance-gated</strong><p>Mint, transfer, vault access, and payout paths check eligibility first.</p></div>
+        <div><span>04</span><strong>Recoverable</strong><p>When vault capacity is exhausted, the system moves to pause, review, or wind-down states.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-4">
+      <div class="topbar"><span>03 / Product</span><span>Programmable balance sheet</span></div>
+      <div class="split reverse">
+        <div class="product-panel">
+          <div class="panel-title">One vault, three liquidity modes</div>
+          <div class="mode"><span>Availability</span><strong>LPs commit capacity before it is drawn.</strong></div>
+          <div class="mode"><span>Credit</span><strong>Holders borrow against eligible ownership positions.</strong></div>
+          <div class="mode"><span>Exit</span><strong>Sellers receive a NAV-based quote when capacity exists.</strong></div>
+        </div>
+        <div>
+          <p class="eyebrow">MVP primitive</p>
+          <h2>A Soroban vault attached to each real-world asset.</h2>
+          <p class="body">The first build focuses on the asset registry, compliant token movement, NAV updates, quote logic, vault utilization, and stablecoin settlement.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-5">
+      <div class="topbar"><span>04 / Stellar fit</span><span>Network choice</span></div>
+      <p class="eyebrow">Why Stellar</p>
+      <h2>Settley needs financial rails, not speculative token mechanics.</h2>
+      <div class="fit-grid">
+        <div><strong>Stellar stablecoins</strong><p>Subscriptions, distributions, and vault payouts need low-cost settlement.</p></div>
+        <div><strong>Soroban contracts</strong><p>Compliance, NAV, quote, and vault state logic can run as application-specific contracts.</p></div>
+        <div><strong>Wallet tooling</strong><p>Stellar Wallets Kit and Freighter create a cleaner path for real users.</p></div>
+        <div><strong>EMEA relevance</strong><p>The first use case maps to African real estate and diaspora capital flows.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-6">
+      <div class="topbar"><span>05 / Architecture</span><span>Soroban modules</span></div>
+      <p class="eyebrow">Build scope</p>
+      <h2>The Stellar MVP has five core contracts.</h2>
+      <div class="architecture-map">
+        <div class="module">Asset registry</div>
+        <div class="module">Compliance credential</div>
+        <div class="module core">Asset-specific vault</div>
+        <div class="module">Asset token</div>
+        <div class="module">NAV oracle</div>
+      </div>
+      <div class="rail-row">
+        <span>Frontend: Settley app + Stellar wallet connection</span>
+        <span>Settlement: Stellar stablecoin flows</span>
+        <span>Admin: asset, credential, NAV, vault monitoring</span>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-7">
+      <div class="topbar"><span>06 / Proof</span><span>What exists today</span></div>
+      <p class="eyebrow">Execution base</p>
+      <h2>Settley has product surfaces. The grant funds the Stellar layer.</h2>
+      <div class="proof-grid">
+        <div class="proof ok"><span>Exists</span><strong>settley.co</strong><p>Live public site and brand surface.</p></div>
+        <div class="proof ok"><span>Exists</span><strong>GitHub org</strong><p>Public repos for marketplace, admin, owner portal, and dapp work.</p></div>
+        <div class="proof ok"><span>Exists</span><strong>Product workflows</strong><p>Listings, portfolio, deed views, admin review, applications, owner intake.</p></div>
+        <div class="proof ok"><span>Exists</span><strong>Protocol research</strong><p>Conditional liquidity paper, legal wrapper, economic model, deck.</p></div>
+        <div class="proof warn"><span>Not yet</span><strong>Stellar deployment</strong><p>This is the funded deliverable, not a current traction claim.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-8">
+      <div class="topbar"><span>07 / Plan</span><span>Four months</span></div>
+      <p class="eyebrow">Delivery plan</p>
+      <h2>Four months to a mainnet-ready Stellar implementation.</h2>
+      <div class="timeline">
+        <div><span>Month 1</span><strong>Foundation</strong><p>Hiring, architecture, Soroban skeletons, wallet setup.</p></div>
+        <div><span>Month 2</span><strong>Core contracts</strong><p>Credential, asset token, registry, and NAV oracle on testnet.</p></div>
+        <div><span>Month 3</span><strong>Vault flow</strong><p>Quote, exit, stablecoin payout, admin console, user frontend.</p></div>
+        <div><span>Month 4</span><strong>Launch</strong><p>Mainnet or approved equivalent, user testing, docs, audit handoff.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-9">
+      <div class="topbar"><span>08 / Budget</span><span>Full SCF ask</span></div>
+      <div class="split">
+        <div>
+          <p class="eyebrow">Request</p>
+          <h2>$150,000 in XLM for engineering, testing, and launch.</h2>
+          <p class="body">Funds are scoped to development work. No marketing, promotion, speculative activity, or prohibited use of funds.</p>
+        </div>
+        <div class="budget-list">
+          <div><span>$55k</span><strong>Soroban engineering</strong></div>
+          <div><span>$30k</span><strong>Frontend and wallet integration</strong></div>
+          <div><span>$20k</span><strong>Backend and event infrastructure</strong></div>
+          <div><span>$15k</span><strong>Product and technical specification</strong></div>
+          <div><span>$15k</span><strong>QA and security preparation</strong></div>
+          <div><span>$15k</span><strong>DevOps and compliance support</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-10">
+      <div class="topbar"><span>09 / Team</span><span>Founder-led execution</span></div>
+      <p class="eyebrow">Team</p>
+      <h2>Built from practical tokenization infrastructure exposure.</h2>
+      <div class="team-grid">
+        <div><span>70%</span><strong>Temisan Gerrard</strong><p>Founder. Product, thesis, fundraising, and institutional tokenization exposure at ZILO.</p></div>
+        <div><span>10%</span><strong>Gbenga Ajiboye</strong><p>Engineering implementation across Settley product and web3 surfaces.</p></div>
+        <div><span>10%</span><strong>Efosa John</strong><p>Operations, product support, and execution.</p></div>
+        <div><span>10%</span><strong>Naro Omo-Osagie</strong><p>Market development, owner workflows, and execution support.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" id="slide-11">
+      <div class="topbar"><span>10 / Constraints</span><span>Honest scope</span></div>
+      <p class="eyebrow">Risk discipline</p>
+      <h2>The proposal is ambitious, but the claims stay bounded.</h2>
+      <div class="constraint-grid">
+        <div class="constraint"><span>Alert</span><strong>No guaranteed liquidity</strong><p>Vault exits are capacity-constrained and priced at discounts to verified NAV.</p></div>
+        <div class="constraint"><span>Alert</span><strong>No current Stellar build</strong><p>The Stellar-native Soroban implementation is exactly what the award funds.</p></div>
+        <div class="constraint"><span>Alert</span><strong>No public securities launch</strong><p>The MVP demonstrates infrastructure and controlled lifecycle flows.</p></div>
+      </div>
+    </section>
+
+    <section class="slide final" id="slide-12">
+      <div class="topbar"><span>Settley</span><span>The ask</span></div>
+      <div class="final-copy">
+        <p class="eyebrow">Fund the rails</p>
+        <h2>$150k to build the Stellar-native RWA vault layer.</h2>
+        <p class="lead">Tokenized RWAs do not need more issuance theater. They need credible liquidity, compliance, settlement, and recovery infrastructure.</p>
+      </div>
+      <div class="final-strip">
+        <span>Soroban contracts</span>
+        <span>Wallet integration</span>
+        <span>Stablecoin settlement</span>
+        <span>Mainnet-ready launch</span>
+      </div>
+    </section>
+  </main>
+
+  <nav class="controls" aria-label="Deck controls">
+    <button id="prev" type="button">Prev</button>
+    <span id="counter">1 / 12</span>
+    <button id="next" type="button">Next</button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
