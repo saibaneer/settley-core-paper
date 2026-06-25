@@ -11,8 +11,34 @@
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{xspace}
+\usepackage{listings}
+\usepackage{xcolor}
 
 \newcommand{\sysname}{\textsc{Settley}\xspace}
+
+\definecolor{codebg}{rgb}{0.97,0.97,0.97}
+\definecolor{codecomment}{rgb}{0.40,0.50,0.40}
+\definecolor{codekw}{rgb}{0.13,0.29,0.53}
+\definecolor{codestr}{rgb}{0.55,0.30,0.10}
+\lstdefinestyle{settley}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  commentstyle=\color{codecomment}\itshape,
+  keywordstyle=\color{codekw}\bfseries,
+  stringstyle=\color{codestr},
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  breaklines=true,
+  showstringspaces=false,
+  frame=single,
+  framesep=4pt,
+  xleftmargin=6pt,
+  numbers=none,
+  captionpos=b,
+  abovecaptionskip=2pt,
+  morekeywords={contract,interface,function,external,public,internal,private,view,pure,returns,return,address,uint256,uint64,bool,bytes32,string,mapping,struct,enum,emit,revert,require,if,else,memory,storage,calldata,override,constant,immutable,async,await,const,let,export,import,from,Promise,bigint,boolean,number}
+}
+\lstset{style=settley}
 
 \hypersetup{
   colorlinks=true,
@@ -34,7 +60,7 @@
 \begin{abstract}
 \sysname is proposed conditional liquidity infrastructure for tokenized ownership interests in inherently illiquid assets. The protocol starts with real estate, but the underlying problem is broader: tokenization can represent ownership, yet it does not by itself create credible exit, collateralization, settlement, or recovery. Across real estate, infrastructure, private credit, natural resources, and alternative assets, investors face the same structural constraint: assets may be valuable and cash-flowing, but secondary liquidity is thin, episodic, gated, or unavailable.
 
-\sysname addresses this gap by separating issuance from liquidity and credit. The proposed architecture combines tokenized asset ownership, productive asset-specific vaults, stale-but-verifiable NAV oracles, dynamic discounting, compliance-gated transfer, ownership-backed borrowing, and legally defined recovery or wind-down mechanisms. Each vault functions as a programmable credit facility attached to a specific illiquid asset or asset pool. Liquidity is explicitly conditional rather than guaranteed: vaults may charge availability fees, lend against ownership interests with collateral haircuts, buy interests at a discount to NAV, or combine these approaches, subject to committed capital, utilization limits, compliance checks, valuation staleness, and circuit breakers. The protocol therefore prices illiquidity instead of pretending to eliminate it.
+\sysname addresses this gap by separating issuance from liquidity and credit. The proposed architecture combines tokenized asset ownership, asset-specific peer-to-peer liquidity and credit markets, stale-but-verifiable NAV oracles, dynamic discounting and haircuts, compliance-gated transfer, ownership-backed borrowing, and legally defined recovery or wind-down mechanisms. Each asset or asset pool is paired with matched order books that function as a conditional credit facility. Liquidity is explicitly conditional rather than guaranteed: holders may sell ownership interests at a disclosed discount to the last verified NAV, borrow against them subject to collateral haircuts, or combine these approaches --- with prices and terms set by matching counterparties, subject to compliance checks, valuation staleness, and circuit breakers. The protocol therefore prices illiquidity instead of pretending to eliminate it.
 
 Real estate is presented as the Phase 1 implementation because it is large, familiar, collateralized, and visibly illiquid. The longer-term thesis is asset-agnostic: \sysname is infrastructure for converting illiquid ownership into programmable liquidity and ownership-backed credit markets, while preserving legal enforceability and explicit failure states.
 \end{abstract}
@@ -55,7 +81,7 @@ Public markets solve liquidity through continuous trading, market makers, cleari
 
 \sysname begins from the premise that illiquidity is not a defect to be wished away. It is a risk to be priced, allocated, and governed.
 
-The protocol proposes conditional liquidity infrastructure for illiquid ownership interests. Each asset or asset pool can be paired with a dedicated vault that operates as a productive asset-specific balance sheet. Liquidity providers (LPs) commit capital to that specific exposure and may earn availability fees for undrawn commitments, loan interest from secured credit, discounted ownership upside from acquired positions, and asset-level yield where applicable. Investors seeking liquidity may borrow against their ownership position, sell tokens to the vault at a disclosed discount to the last verified NAV, combine borrowing and partial sale, or use the facility for bridge financing, asset improvement finance, construction support, or working-capital needs.
+The protocol proposes conditional liquidity infrastructure for illiquid ownership interests. Each asset or asset pool can be paired with dedicated, asset-specific liquidity and credit books. Liquidity providers --- buyers and lenders --- supply capital by matching posted intents, and may earn loan interest from secured credit, discounted ownership upside from acquired positions, and asset-level yield where applicable. Investors seeking liquidity may borrow against their ownership position, sell tokens at a disclosed discount to the last verified NAV, combine borrowing and partial sale, or use the facility for bridge financing, asset improvement finance, construction support, or working-capital needs.
 
 This architecture reframes tokenization. The goal is not to make a building, bridge, loan pool, royalty stream, or energy project trade like a liquid public equity. The goal is to make ownership more financeable by defining the conditions under which liquidity exists, the price at which it is available, the collateral rules governing credit, the compensation owed to committed liquidity providers, and the recovery process when liquidity fails.
 
@@ -77,7 +103,7 @@ Real estate is the most familiar form of illiquid ownership. Direct property sal
 
 Infrastructure assets such as toll roads, bridges, ports, airports, energy grids, solar farms, wind farms, and data centers are long-duration, high-value, locally regulated, and often cash-flowing. Ownership interests usually trade through private transactions, fund interests, project-company sales, refinancing, or listed infrastructure vehicles. Secondary liquidity exists, but it is largely institutional, negotiated, and diligence-heavy~\cite{oecd-infra,worldbank-infra}.
 
-Conditional liquidity infrastructure could allow partial interests in infrastructure assets or project companies to support asset-specific exit and credit mechanisms. A vault could be sized to the asset's concession terms, revenue volatility, regulatory risk, counterparty quality, and recovery rights. Discounts and lending haircuts would price the fact that a bridge or solar farm cannot be liquidated like a public security.
+Conditional liquidity infrastructure could allow partial interests in infrastructure assets or project companies to support asset-specific exit and credit mechanisms. An asset-specific facility could be sized to the asset's concession terms, revenue volatility, regulatory risk, counterparty quality, and recovery rights. Discounts and lending haircuts would price the fact that a bridge or solar farm cannot be liquidated like a public security.
 
 \subsection{Private Credit}
 
@@ -89,13 +115,13 @@ Private credit includes direct lending, SME lending, invoice finance, trade fina
 
 Natural-resource assets include mining concessions, timber rights, carbon projects, water rights, and royalty streams. These assets may have significant economic value, but their liquidity is constrained by permitting, verification, environmental obligations, commodity exposure, political risk, harvest cycles, and registry rules. Ownership interests in a concession, forestry project, or carbon project are far less liquid than the commodity or credit they may ultimately produce.
 
-Conditional liquidity infrastructure would not make these assets instantly liquid. It would make the liquidity and credit terms explicit. A vault might lend against verified royalty streams, provide project bridge finance, buy discounted project interests, or provide limited exits from a diversified natural-resource pool. The discount and haircut engine would price permitting risk, valuation staleness, commodity exposure, verification data, and recovery time.
+Conditional liquidity infrastructure would not make these assets instantly liquid. It would make the liquidity and credit terms explicit. Lenders and buyers might lend against verified royalty streams, provide project bridge finance, acquire discounted project interests, or supply limited exits from a diversified natural-resource pool. The discount and haircut engine would price permitting risk, valuation staleness, commodity exposure, verification data, and recovery time.
 
 \subsection{Alternative Assets}
 
 Alternative assets such as music catalogs, film royalties, litigation finance, aircraft leases, equipment leases, sports rights, intellectual property, and data centers often have identifiable cash flows but limited secondary liquidity. A catalog owner may receive royalty income but cannot easily borrow against a small fractional interest. A litigation finance investor may have a claim on proceeds but no predictable exit date. An aircraft lease produces contractual payments, but liquidity depends on lessee credit, aircraft type, jurisdiction, repossession rights, and residual value.
 
-These markets demonstrate why issuance is insufficient. A tokenized royalty interest or lease participation still requires valuation, credit rules, liquidity funding, and recovery. \sysname's asset-specific vault model offers a framework for turning these ownership claims into financeable instruments without misrepresenting them as continuously liquid assets.
+These markets demonstrate why issuance is insufficient. A tokenized royalty interest or lease participation still requires valuation, credit rules, liquidity funding, and recovery. \sysname's asset-specific liquidity and credit model offers a framework for turning these ownership claims into financeable instruments without misrepresenting them as continuously liquid assets.
 
 \subsection{The Common Structure}
 
@@ -110,7 +136,7 @@ Across these markets, the same pattern appears:
     \item lenders require collateral haircuts;
     \item recovery depends on legal rights and time;
     \item liquidity fails if it is not explicitly funded;
-    \item LP economics are stronger when committed capital can earn availability fees, loan interest, discounted acquisition upside, and asset-level yield rather than waiting passively for exits.
+    \item liquidity providers are better compensated when they can earn loan interest, discounted acquisition upside, and asset-level yield by supplying priced credit and buying at a discount, rather than waiting passively for a coincidental buyer.
 \end{itemize}
 
 \sysname should therefore be understood as market infrastructure for this common structure. It does not eliminate illiquidity. It converts illiquidity into an observable, priced, governed condition.
@@ -123,7 +149,7 @@ The protocol's contribution is the proposed integration of six primitives:
 
 \begin{enumerate}
     \item tokenized asset ownership;
-    \item asset-specific liquidity and credit vaults;
+    \item asset-specific liquidity and credit books (peer-to-peer intent matching);
     \item stale-but-verifiable NAV oracles;
     \item dynamic discount and haircut engines;
     \item compliance-embedded transfer and lending controls;
@@ -133,8 +159,10 @@ The protocol's contribution is the proposed integration of six primitives:
 None of these primitives alone is novel. NAV facilities, repo, margin lending, secured credit, private secondaries, asset-backed loans, and tokenized securities all exist in different forms~\cite{fed-repo,finra-margin}. The design claim is that illiquid tokenized ownership requires these primitives to be combined into asset-specific programmable facilities, with explicit limits and failure states.
 
 \section{Universal Architecture}
+\label{sec:arch}
 
 \subsection{NAV Oracle}
+\label{sec:nav}
 
 Every illiquid asset requires a valuation reference. The oracle should not pretend to create real-time pricing where no real-time market exists. It should publish episodic, auditable, stale-but-verifiable NAV based on the asset class:
 
@@ -148,23 +176,24 @@ Every illiquid asset requires a valuation reference. The oracle should not prete
 
 The oracle is not a fully decentralized price feed in the early design. It is a governed valuation process with on-chain publication, audit trails, appraiser or valuation-agent accountability, emergency impairment rules, and disclosed staleness penalties.
 
-\subsection{Asset-Specific Liquidity and Credit Vault}
+\subsection{Asset-Specific Liquidity and Credit Facility}
+\label{sec:facility}
 
-Liquidity must be scoped to the asset or asset pool. A vault backing one asset should not silently back another unless the documents explicitly create cross-collateralization. This prevents platform-wide liquidity claims from hiding asset-level risk.
+Liquidity must be scoped to the asset or asset pool. Credit and exits priced against one asset should not silently rely on another unless the documents explicitly create cross-collateralization. This prevents platform-wide liquidity claims from hiding asset-level risk.
 
-The vault should be described as a productive asset-specific balance sheet rather than a dormant redemption reserve. It has three primary functions:
+The facility is realized as asset-specific, peer-to-peer order books rather than a dormant redemption reserve: holders and counterparties post priced intents that the protocol matches on-chain, with the NAV oracle as the shared price reference. It has two primary functions:
 
 \begin{enumerate}
-    \item \textbf{Availability liquidity}: LPs commit capital to the asset vault and earn an availability fee for making liquidity available, whether or not it is immediately drawn.
-    \item \textbf{Ownership-backed lending}: token holders borrow against their ownership positions, and LPs earn interest from secured loans.
-    \item \textbf{Discounted acquisition}: token holders seeking full exit sell to the vault at a dynamic discount to NAV, giving LPs potential discounted ownership upside.
+    \item \textbf{Ownership-backed lending}: token holders borrow against their ownership positions; lenders post terms and earn interest from secured loans.
+    \item \textbf{Discounted acquisition}: token holders seeking full or partial exit sell at a dynamic discount to NAV; buyers post bids and gain potential discounted ownership upside.
 \end{enumerate}
 
-This framing supports sell-to-vault exits, borrow-against-ownership transactions, hybrid liquidity, bridge financing, asset improvement finance, construction support, and working-capital facilities. The vault is therefore not just a secondary-market backstop. It is a programmable credit facility attached to an illiquid asset.
+This framing supports discounted exits, borrow-against-ownership transactions, hybrid liquidity, bridge financing, asset improvement finance, construction support, and working-capital facilities. Liquidity is conditional on a matching counterparty rather than guaranteed by a pre-funded reserve: the facility makes the price and terms of that liquidity explicit, not its certainty. It is therefore not just a secondary-market backstop --- it is a programmable credit facility attached to an illiquid asset.
 
 \subsection{Dynamic Discount and Haircut Engine}
+\label{sec:engine}
 
-The discount and haircut engine is the core economic primitive. It converts illiquidity into a price. For acquisitions, the vault buys at a discount to NAV. For loans, the vault lends at a loan-to-value ratio that incorporates collateral haircuts. Both parameters should account for:
+The discount and haircut engine is the core economic primitive. It converts illiquidity into a price. For acquisitions, a buyer acquires at a discount to NAV. For loans, a lender advances at a loan-to-value ratio that incorporates collateral haircuts. Both parameters should account for:
 
 \begin{itemize}
     \item base illiquidity risk;
@@ -196,15 +225,19 @@ where:
 LTV_i = LTV_{\text{base},i} - h_{\text{util},i} - h_{\text{stale},i} - h_{\text{risk},i}
 \]
 
-The acquisition discount and lending haircut are related but not identical. Lending should generally be more conservative than acquisition pricing because the vault must account for enforcement delay, collateral impairment, and liquidation cost.
+The acquisition discount and lending haircut are related but not identical. Lending should generally be more conservative than acquisition pricing because the lender must account for enforcement delay, collateral impairment, and liquidation cost.
+
+In the peer-to-peer realization, these discount and haircut components are not computed by a shared funded pool; they are set by the matching counterparties when they post intents. The protocol's role is to resolve the resulting price against the current NAV, enforce it at settlement, and reject matches when the NAV is stale --- so the relations above describe what counterparties price in, while the price itself is discovered by matching rather than dictated by a reserve's utilization.
 
 \subsection{Compliance Layer}
+\label{sec:compliance}
 
 Most tokenized ownership interests in cash-flowing real-world assets will sit inside securities, fund, lending, property, commodities, or payments regulation. A universal compliance layer should control issuance, transfer, custody, redemption, lending, collateral pledge, liquidation, and disclosures through credentials, jurisdiction rules, sanctions checks, suitability checks, and transfer restrictions.
 
-The contemplated design uses non-transferable compliance credentials, such as soulbound tokens or verifiable credentials, to represent KYC, AML, accreditation or suitability status, jurisdiction, sanctions status, and credential expiry~\cite{sbt,erc5192,w3c-vc}. The token, vault, and lending contracts verify these credentials before transfer, pledge, borrowing, acquisition, or liquidation. Code-level checks supplement, but do not replace, legal documents and regulated onboarding.
+The contemplated design uses non-transferable compliance credentials, such as soulbound tokens or verifiable credentials, to represent KYC, AML, accreditation or suitability status, jurisdiction, sanctions status, and credential expiry~\cite{sbt,erc5192,w3c-vc}. The token, exchange, and lending contracts verify these credentials before transfer, pledge, borrowing, acquisition, or liquidation. Code-level checks supplement, but do not replace, legal documents and regulated onboarding.
 
 \subsection{Recovery and Wind-Down Mechanism}
+\label{sec:recovery}
 
 Illiquid assets require a defined recovery path. The protocol cannot stop at transfer restrictions, redemption queues, or lending contracts. It must explain what happens when liquidity is depleted, a borrower defaults, NAV is impaired, or the asset fails.
 
@@ -225,6 +258,7 @@ Recovery may involve:
 Recovery is asset-specific and legal. Smart contracts can automate notices, freezes, collateral transfers, and distribution logic, but enforceability ultimately depends on governing documents, statutory rules, creditor priority, courts, regulators, and local asset law.
 
 \subsection{Governance Layer}
+\label{sec:governance}
 
 Each asset requires governance over NAV updates, emergency impairment, facility parameters, lending limits, use-of-proceeds rules, major asset actions, recovery triggers, manager replacement, and wind-down. The governance system is universal; the voting thresholds and legal consequences are asset-specific.
 
@@ -238,7 +272,7 @@ Each asset requires governance over NAV updates, emergency impairment, facility 
 \textbf{Component} & \textbf{Universal Function} & \textbf{Asset-Specific Variation} \\
 \midrule
 NAV Oracle & Publishes stale-but-verifiable valuation reference & Appraisal, DCF, loan mark, reserve report, royalty model \\
-Vault & Provides asset-specific liquidity and credit capacity & Reserve ratio, facility size, availability fee, loan purpose, eligible draws \\
+Liquidity \& Credit Facility & Provides asset-specific liquidity and credit via matched intents & Facility size, discount/haircut bounds, loan purpose, eligible draws \\
 Discount / Haircut Engine & Prices immediacy and collateral risk & Asset class, staleness, utilization, recovery horizon \\
 Compliance Layer & Controls issuance, transfer, pledge, lending, liquidation & Securities, lending, commodities, property, fund, or local law \\
 Recovery Mechanism & Defines enforcement and wind-down & Property sale, receivable collection, concession transfer, royalty assignment \\
@@ -248,40 +282,39 @@ Governance Layer & Controls thresholds and emergency actions & Voting standards,
 }
 \end{table}
 
-\section{Vault as Productive Asset-Specific Balance Sheet}
+\section{Liquidity Provision and Provider Returns}
+\label{sec:provision}
 
-The vault should not be presented as a passive reserve that waits for investors to sell. That model understates both the architecture and the LP proposition. A better description is:
+The facility should not be presented as a passive reserve that waits for investors to sell. That model understates both the architecture and the provider proposition. A better description is:
 
 \begin{quote}
-The vault is a programmable credit facility attached to an illiquid asset.
+Liquidity and credit are supplied by counterparties who match priced intents against an illiquid asset, not by a pre-funded redemption pool.
 \end{quote}
 
-Under this framing, LP capital is committed to an asset-specific balance sheet that can support liquidity, secured lending, and asset-level financing. The vault does not guarantee exits. It defines the conditions under which capital is available, the price of that capital, the collateral rules that protect LPs, and the recovery process if the asset or borrower underperforms.
+Under this framing, buyers and lenders supply capital to an asset-specific set of order books that support exits, secured lending, and asset-level financing. The facility does not guarantee exits. It defines the conditions under which capital is available, the price of that capital, the collateral rules that protect providers, and the recovery process if the asset or borrower underperforms.
 
-\subsection{Availability Liquidity}
+\subsection{Conditional, Not Committed, Liquidity}
 
-LPs commit capital to the asset vault before liquidity is drawn. In exchange, they may earn an availability fee for standing ready to provide liquidity to that asset or asset pool. This solves a weakness in a pure redemption-reserve model, where LP capital may sit idle until an exit request appears.
-
-Availability fees compensate LPs for reserving balance-sheet capacity for a specific illiquid asset, accepting asset-level concentration risk, remaining ready to fund exits or loans, bearing the opportunity cost of committed capital, and supporting the asset's perceived financeability. The fee can be paid from protocol fees, asset cash flows, borrower commitment fees, issuer fees, or a combination, depending on the asset class and offering documents.
+Liquidity is conditional on a matching counterparty. Rather than reserving idle balance-sheet capacity in advance, providers express intent --- a bid to acquire at a discount, or an offer to lend on specified terms --- and supply capital only when that intent is matched. This keeps capital productive: providers are not paid to stand idle, and the protocol does not represent uncommitted capacity as guaranteed liquidity. The cost of this design is stated honestly: if no counterparty is willing at an acceptable price, the exit or loan does not occur, and the protocol discloses that liquidity is conditional, asset-specific, and not guaranteed.
 
 \subsection{Ownership-Backed Lending}
 
-The vault can lend against tokenized ownership positions. A token holder pledges their ownership interest and receives a secured loan based on NAV, collateral quality, and the asset's recovery profile. LPs earn interest and fees from the loan rather than waiting for a holder to sell.
+Lenders can lend against tokenized ownership positions. A token holder pledges their ownership interest and receives a secured loan based on NAV, collateral quality, and the asset's recovery profile. The matched lender earns interest and fees from the loan rather than waiting for a holder to sell.
 
 This use case is central because many holders do not want to exit ownership permanently. They may need temporary liquidity, bridge capital, or working capital while preserving upside exposure. Lending gives the holder liquidity without forcing a discounted sale.
 
 \subsection{Discounted Acquisition}
 
-If a holder wants full exit, the vault can buy the ownership position at a dynamic discount to last-verified NAV. In this case, LP capital becomes buyer capital. LPs receive potential upside from acquiring ownership exposure below NAV, plus asset-level yield where applicable.
+If a holder wants full or partial exit, a buyer can acquire the ownership position at a dynamic discount to last-verified NAV. The buyer's capital acquires the exposure and any associated cash flows; the buyer receives potential upside from holding ownership below NAV, plus asset-level yield where applicable.
 
-The acquisition discount should reflect base illiquidity risk, NAV staleness, vault utilization, asset operating performance, legal enforceability, recovery horizon, and LP concentration risk.
+The acquisition discount should reflect base illiquidity risk, NAV staleness, asset operating performance, legal enforceability, recovery horizon, and the buyer's concentration risk.
 
 \subsection{Supported Liquidity Modes}
 
-The balance-sheet framing supports a broader set of transaction types:
+The framing supports a broader set of transaction types:
 
 \begin{itemize}
-    \item \textbf{sell-to-vault}: full or partial exit through discounted acquisition;
+    \item \textbf{discounted sale}: full or partial exit by selling at a discount to NAV to a matched buyer;
     \item \textbf{borrow-against-ownership}: secured loan collateralized by tokenized ownership;
     \item \textbf{hybrid liquidity}: partial sale plus secured borrowing;
     \item \textbf{bridge financing}: temporary liquidity before refinancing, sale, rent collection, project milestone, receivable payment, or distribution;
@@ -289,67 +322,67 @@ The balance-sheet framing supports a broader set of transaction types:
     \item \textbf{construction or working-capital support}: credit lines tied to project budgets, draw schedules, covenants, and milestone verification.
 \end{itemize}
 
-\subsection{LP Return Stack}
+\subsection{Provider Return Stack}
 
-The LP proposition becomes stronger under this model. LPs are not merely waiting for redemption demand. They can earn:
+The provider proposition does not depend on a standing reserve. Buyers and lenders can earn:
 
 \begin{itemize}
-    \item availability fees for committed but undrawn capacity;
     \item loan interest from ownership-backed credit;
     \item origination, commitment, or draw fees where legally permitted;
-    \item discounted ownership upside when the vault acquires interests below NAV;
+    \item discounted ownership upside when a buyer acquires interests below NAV;
     \item asset-level yield attached to acquired positions;
     \item potential seniority or collateral protection in lending structures.
 \end{itemize}
 
-The vault's economic function is not only to absorb exits. It is to make illiquid ownership financeable by attaching a dedicated credit balance sheet to the asset.
+The economic function is not only to absorb exits. It is to make illiquid ownership financeable by attaching explicit, priced credit and exit markets to the asset.
 
 \section{Ownership-Backed Liquidity}
 
-The current tokenized-asset model usually assumes that liquidity means sale. An investor owns a tokenized interest, wants liquidity, and sells that interest to another buyer or to a protocol vault. That pathway is important, but incomplete.
+The current tokenized-asset model usually assumes that liquidity means sale. An investor owns a tokenized interest, wants liquidity, and sells that interest to another buyer. That pathway is important, but incomplete.
 
 In mature financial markets, owners often obtain liquidity without selling the underlying asset. Homeowners borrow through home-equity loans and home-equity lines of credit. Public-market investors borrow through margin lending. Securities dealers finance inventories through repo. Private funds use NAV facilities secured by portfolio value. Asset managers use subscription lines, borrowing-base facilities, and secured lending structures to create liquidity against ownership claims or expected cash flows~\cite{fed-repo,finra-margin}.
 
 \sysname incorporates the same principle: tokenized ownership can support both sale liquidity and credit liquidity.
 
-\subsection{Pathway 1: Sell-to-Vault}
+\subsection{Pathway 1: Discounted Sale}
 
-The vault can support outright purchase. A verified investor sells tokens to the asset-specific vault at a discount to last-verified NAV. LPs provide the capital. In return, the vault or LP tranche receives the ownership exposure and any associated cash flows. This is economically similar to a market maker or secondary buyer demanding compensation for immediacy and illiquidity risk.
+The exit book supports outright purchase. A verified investor sells tokens at a discount to last-verified NAV to a matched buyer. The buyer provides the capital and, in return, receives the ownership exposure and any associated cash flows. This is economically similar to a market maker or secondary buyer demanding compensation for immediacy and illiquidity risk.
 
-This pathway is appropriate when the investor wants full exit, the vault has sufficient committed capacity, the asset's NAV is recent enough, LPs are willing to acquire the exposure, compliance rules permit transfer, and the discount adequately compensates the buyer.
+This pathway is appropriate when the investor wants full or partial exit, a buyer is available at the discount, the asset's NAV is recent enough, compliance rules permit transfer, and the discount adequately compensates the buyer.
 
 \subsection{Pathway 2: Secured Lending Against Ownership Interests}
+\label{sec:pathway2}
 
-Instead of selling the token, the investor pledges it as collateral and receives a loan. The vault or LP capital pool becomes a secured lender rather than a buyer, earning interest and fees from the loan.
+Instead of selling the token, the investor pledges it as collateral and receives a loan. A matched lender becomes the secured creditor rather than a buyer, earning interest and fees from the loan.
 
 The basic structure is:
 
 \begin{enumerate}
     \item The investor owns a compliant tokenized interest.
     \item The investor pledges the token into a collateral contract or controlled account.
-    \item The vault lends a percentage of NAV, subject to a haircut.
+    \item The lender advances a percentage of NAV, subject to a haircut.
     \item The investor continues to own the economic exposure unless default occurs.
-    \item Interest accrues to the LP lenders.
-    \item If collateral coverage deteriorates, the protocol triggers margin calls, partial liquidation, forced sale to the vault, or wind-down enforcement.
+    \item Interest accrues to the lender.
+    \item If collateral coverage deteriorates, or the loan matures unpaid, the protocol triggers margin calls, liquidation, or transfer of the collateral to the lender.
 \end{enumerate}
 
 This structure is closer to margin lending, repo, private credit facilities, and NAV lending than to a redemption program.
 
 \subsection{Pathway 3: Hybrid Liquidity}
 
-Hybrid structures combine purchase and credit. The investor may receive a loan with an embedded right for the vault to buy collateral if coverage falls. The vault may advance liquidity as debt but convert to ownership at a predefined discount on default. LPs can allocate capital between buyer tranches and lender tranches. The protocol can offer partial sale plus partial loan, reducing forced selling pressure.
+Hybrid structures combine purchase and credit. The investor may receive a loan with an embedded right for the lender to acquire the collateral if coverage falls. A provider may advance liquidity as debt but convert to ownership at a predefined discount on default. Providers can act as buyers or lenders. The protocol can offer partial sale plus partial loan, reducing forced selling pressure.
 
 Hybrid liquidity is especially useful where outright exit would impose an excessive discount but the investor only needs temporary liquidity.
 
 \subsection{Pathway 4: Bridge and Asset-Level Finance}
 
-The same vault can provide asset-level credit, subject to legal and governance constraints. For real estate, this could include renovation finance, tenant-improvement finance, construction bridge capital, or temporary working-capital support. For infrastructure, it could include milestone bridge financing or capex support. For private credit, it could include warehouse-style liquidity against expected collections. For royalty or lease assets, it could include advances against contracted cash flows.
+The same facility can provide asset-level credit, subject to legal and governance constraints. For real estate, this could include renovation finance, tenant-improvement finance, construction bridge capital, or temporary working-capital support. For infrastructure, it could include milestone bridge financing or capex support. For private credit, it could include warehouse-style liquidity against expected collections. For royalty or lease assets, it could include advances against contracted cash flows.
 
 This function should be treated carefully because asset-level finance can change the risk profile for all token holders. It requires disclosed borrowing authority, use-of-proceeds restrictions, collateral and seniority rules, draw controls, governance approval thresholds, covenant reporting, and default procedures.
 
 \subsection{Collateral Haircuts}
 
-Borrowing capacity should be more conservative than exit pricing. If a vault might buy an asset at NAV less a 7 percent liquidity discount, it should lend against that asset at a deeper haircut to account for enforcement delay and price uncertainty.
+Borrowing capacity should be more conservative than exit pricing. If an asset might be bought at NAV less a 7 percent liquidity discount, it should be lent against at a deeper haircut to account for enforcement delay and price uncertainty.
 
 Illustrative loan-to-value ranges are shown in Table~\ref{tab:ltv}. These are not proposed offering terms. They illustrate that ownership-backed credit must price asset class, collateral enforceability, NAV freshness, and recovery horizon.
 
@@ -373,7 +406,7 @@ Natural-resource concession & 20--50\% \\
 
 \section{Real Estate as Phase 1 Implementation}
 
-Real estate is not the thesis, but it is the most practical first implementation. It is familiar to investors, legally legible, cash-flowing, collateralized, and structurally illiquid. A real-estate implementation can test all six universal primitives: tokenized ownership, asset-specific vaults, NAV oracles, dynamic discounts and haircuts, compliance controls, and wind-down.
+Real estate is not the thesis, but it is the most practical first implementation. It is familiar to investors, legally legible, cash-flowing, collateralized, and structurally illiquid. A real-estate implementation can test all six universal primitives: tokenized ownership, asset-specific liquidity and credit, NAV oracles, dynamic discounts and haircuts, compliance controls, and wind-down.
 
 \subsection{Why Real Estate First}
 
@@ -396,8 +429,8 @@ The Kenya PoC should be framed as a narrow validation environment:
 
 \begin{itemize}
     \item tokenize 1--2 real-estate assets or SPV interests;
-    \item attach an asset-specific liquidity and credit vault;
-    \item test availability fees, secured borrowing, and discounted exits;
+    \item attach asset-specific liquidity and credit books;
+    \item test secured borrowing and discounted exits;
     \item validate NAV update cadence and staleness penalties;
     \item test compliance credentials across investor-origin jurisdictions;
     \item disclose that liquidity is conditional, asset-specific, and not guaranteed.
@@ -427,7 +460,7 @@ FX Conversion & -0.5\% & KES to stablecoin conversion friction \\
 \end{tabular}
 \end{table}
 
-The vault economics are separate from the asset distribution waterfall. LPs may earn availability fees, loan interest, and discounted acquisition upside; token holders may earn asset-level distributions. Where the vault acquires ownership positions, LPs may also receive the asset-level yield attached to those positions.
+The liquidity-and-credit economics are separate from the asset distribution waterfall. Lenders may earn loan interest and buyers may earn discounted acquisition upside; token holders may earn asset-level distributions. Where a buyer acquires ownership positions, that buyer may also receive the asset-level yield attached to those positions.
 
 \section{Comparison Against Existing Models}
 
@@ -444,8 +477,8 @@ Table~\ref{tab:comparison} compares \sysname against existing structures, focusi
 \midrule
 Public REITs & High exchange liquidity & Investor sells shares; no asset-level redemption & Shares may be marginable & Corporate and securities-law process & Asset-level conditional liquidity and credit, not listed portfolio exposure \\
 Non-traded REITs & Limited, programmatic, often capped & Repurchase programs may be limited or suspended & Usually no direct investor borrowing against asset-level ownership & Manager-led asset sale or fund process & Facility size, utilization, discounts, haircuts, and availability explicit at asset level \\
-RealT & Tokenized fractional real estate; liquidity depends on market depth & No guaranteed redemption & Limited direct protocol-native lending & Property and legal-wrapper recovery & Vault as liquidity and credit balance sheet, not only a transfer venue~\cite{realt} \\
-Lofty & Fractional property marketplace with platform-enabled sale mechanics & Liquidity depends on buyers and platform rules & Limited standardized collateral use & Property sale or platform process & Issuance separated from explicit LP-funded liquidity, lending, and discounted acquisition~\cite{lofty} \\
+RealT & Tokenized fractional real estate; liquidity depends on market depth & No guaranteed redemption & Limited direct protocol-native lending & Property and legal-wrapper recovery & Asset-specific liquidity and credit (peer-matched), not only a transfer venue~\cite{realt} \\
+Lofty & Fractional property marketplace with platform-enabled sale mechanics & Liquidity depends on buyers and platform rules & Limited standardized collateral use & Property sale or platform process & Issuance separated from explicit, priced liquidity, lending, and discounted acquisition~\cite{lofty} \\
 Private equity funds & Fund interests are illiquid; secondaries exist & Redemptions usually unavailable or restricted & NAV lending exists mainly at fund or sponsor level & Fund documents and portfolio sale & NAV-based liquidity and credit pushed to tokenized ownership positions \\
 Tokenized securities & Transferability improves settlement & Redemption depends on issuer or product terms & Collateral use varies & Legal wrapper and securities process & Tokenization treated as representation, not liquidity \\
 Private credit funds & Periodic liquidity, gates, or closed-end structures & Manager-controlled subscriptions and redemptions & Facilities secured by loans or NAV & Loan collections and collateral enforcement & Loan-pool-specific liquidity, credit, and collateral rules \\
@@ -466,12 +499,12 @@ The legal architecture should separate:
     \item the legal person or governing entity;
     \item the asset-holding vehicle or asset pool;
     \item the token registry;
-    \item the liquidity and credit vault;
+    \item the liquidity and credit facility (matching and settlement);
     \item the compliance credential layer;
     \item the off-chain valuation, servicing, and recovery process.
 \end{itemize}
 
-For the Phase 1 real-estate PoC, a Wyoming DAO LLC or similar recognized legal entity may own or control jurisdiction-specific SPV interests, while smart contracts record balances, enforce transfer restrictions, manage vault operations, and automate disclosed thresholds~\cite{wyodao,wyososdao}. In Kenya, property-holding SPVs would need to be assessed under the Companies Act, Capital Markets Act, land-registry rules, data-protection law, and CMA sandbox requirements~\cite{kenyacompanies,capmarketsact,cmasandbox,kenyadpa}.
+For the Phase 1 real-estate PoC, a Wyoming DAO LLC or similar recognized legal entity may own or control jurisdiction-specific SPV interests, while smart contracts record balances, enforce transfer restrictions, manage matching and settlement, and automate disclosed thresholds~\cite{wyodao,wyososdao}. In Kenya, property-holding SPVs would need to be assessed under the Companies Act, Capital Markets Act, land-registry rules, data-protection law, and CMA sandbox requirements~\cite{kenyacompanies,capmarketsact,cmasandbox,kenyadpa}.
 
 \section{Risk and Residual Failure Modes}
 
@@ -486,10 +519,10 @@ For the Phase 1 real-estate PoC, a Wyoming DAO LLC or similar recognized legal e
 \toprule
 \textbf{Risk Vector} & \textbf{Mitigation} & \textbf{Residual Risk} \\
 \midrule
-Vault depletion & Asset-specific facility limits, utilization caps, availability disclosures, circuit breakers & Facility capacity can be exhausted; exits and loans may pause \\
+Liquidity unavailability & Asset-specific facility limits, utilization caps, conditional-liquidity disclosures, circuit breakers & No willing counterparty may exist at an acceptable price; exits and loans may pause \\
 Collateral impairment & Conservative LTVs, NAV haircuts, monitoring, margin calls & Collateral may fall faster than enforcement can occur \\
 NAV staleness & Scheduled valuation, staleness penalties, emergency impairment workflow & NAV may still be wrong between updates \\
-LP concentration & Asset-specific disclosure, tranching, facility caps & LPs may over-concentrate in weak assets or correlated exposures \\
+Provider concentration & Asset-specific disclosure, tranching, facility caps & Providers may over-concentrate in weak assets or correlated exposures \\
 Borrower default & Collateral pledge, margin call, liquidation rights & Enforcement may be delayed by law, courts, or operational failure \\
 Title or ownership defect & Legal diligence, registry checks, legal opinions, insurance where available & Fraud, historical claims, or senior claims may impair recovery \\
 Regulatory reclassification & Jurisdiction screening, credential gating, legal opinions, sandbox engagement & Regulators may restrict issuance, lending, transfer, or marketing \\
@@ -504,7 +537,7 @@ Smart-contract exploit & Audits, formal verification for critical functions, pau
 
 \subsection{Phase 1: Conditional Liquidity and Credit for Real Estate}
 
-The first phase validates the architecture in a narrow real-estate setting. The goal is not broad retail distribution. The goal is to test whether an asset-specific vault can support availability fees, ownership-backed loans, discounted exits, compliance-gated transfers, NAV updates, and wind-down logic under real legal constraints.
+The first phase validates the architecture in a narrow real-estate setting. The goal is not broad retail distribution. The goal is to test whether asset-specific liquidity and credit books can support ownership-backed loans, discounted exits, compliance-gated transfers, NAV updates, and wind-down logic under real legal constraints.
 
 \subsection{Phase 2: Conditional Liquidity and Credit for Illiquid RWAs}
 
@@ -512,7 +545,7 @@ After a real-estate proof point, the same architecture can expand to infrastruct
 
 \subsection{Phase 3: Ownership-Backed Credit Markets}
 
-\sysname evolves from exit liquidity to ownership-backed credit. Token holders can pledge ownership interests as collateral. LPs can become facility providers, lenders, buyers, or hybrid capital providers. This creates a programmable credit market around illiquid ownership.
+\sysname evolves from exit liquidity to ownership-backed credit. Token holders can pledge ownership interests as collateral. Liquidity providers can act as lenders, buyers, or hybrid capital providers. This creates a programmable credit market around illiquid ownership.
 
 \subsection{Phase 4: Global Infrastructure Ownership and Financing Layer}
 
@@ -520,21 +553,126 @@ The long-term vision is a global market structure where illiquid ownership inter
 
 \section{Limitations}
 
-This paper is a protocol and legal-architecture proposal. It does not establish product-market fit, regulatory approval, enforceability in any specific jurisdiction, realized investor demand, LP appetite, borrower demand, or the performance of any asset. The liquidity model, availability fees, reserve or facility sizing, loan-to-value ratios, acquisition discounts, utilization thresholds, tranche economics, and stress assumptions are illustrative. They are not forecasts, promised returns, or offering terms.
+This paper is a protocol and legal-architecture proposal. It does not establish product-market fit, regulatory approval, enforceability in any specific jurisdiction, realized investor demand, liquidity-provider appetite, borrower demand, or the performance of any asset. The liquidity model, reserve or facility sizing, loan-to-value ratios, acquisition discounts, utilization thresholds, tranche economics, and stress assumptions are illustrative. They are not forecasts, promised returns, or offering terms.
 
-Before any live offering, the structure requires legal opinions, regulatory engagement, asset-specific underwriting, audited smart contracts, regulated onboarding partners, custody arrangements, tax analysis, and pilot data validating investor demand, LP appetite, loan behavior, exit behavior, valuation accuracy, and operating costs.
+Before any live offering, the structure requires legal opinions, regulatory engagement, asset-specific underwriting, audited smart contracts, regulated onboarding partners, custody arrangements, tax analysis, and pilot data validating investor demand, liquidity-provider appetite, loan behavior, exit behavior, valuation accuracy, and operating costs.
 
 \section{Conclusion}
 
 \sysname is not a real-estate protocol. It is conditional liquidity infrastructure for illiquid assets.
 
-The distinction matters. Tokenization can make ownership programmable, but programmable ownership is not the same as liquidity. Liquidity requires funded balance sheets, collateral rules, valuation governance, compliance constraints, and recovery mechanisms. \sysname proposes to supply those missing layers through asset-specific vaults that function as programmable credit facilities.
+The distinction matters. Tokenization can make ownership programmable, but programmable ownership is not the same as liquidity. Liquidity requires funded balance sheets, collateral rules, valuation governance, compliance constraints, and recovery mechanisms. \sysname proposes to supply those missing layers through asset-specific, peer-to-peer liquidity and credit markets that function as conditional credit facilities.
 
 Real estate is the first implementation because it is tangible, cash-flowing, and visibly illiquid. But the architecture is broader. Infrastructure projects, private credit pools, natural-resource rights, royalty streams, equipment leases, and other alternative assets face the same structural problem: ownership may be valuable, but exit and credit are conditional.
 
-\sysname's design does not pretend to eliminate illiquidity. It makes illiquidity explicit. It prices immediacy through discounts. It prices borrowing through haircuts. It compensates LPs through availability fees, loan interest, discounted acquisition upside, and asset-level yield where applicable. It defines what happens when liquidity fails.
+\sysname's design does not pretend to eliminate illiquidity. It makes illiquidity explicit. It prices immediacy through discounts. It prices borrowing through haircuts. It compensates liquidity providers through loan interest, discounted acquisition upside, and asset-level yield where applicable. It defines what happens when liquidity fails.
 
 That is the paper's core claim: the next frontier of RWA tokenization is not issuance. It is the creation of conditional liquidity and ownership-backed credit markets for assets that were never naturally liquid in the first place.
+
+\appendix
+
+\section{Reference Implementation}
+\label{app:impl}
+
+The architecture in Sections~\ref{sec:arch}--7 is realized as a working reference implementation spanning on-chain contracts (Solidity), a TypeScript SDK, an off-chain matching keeper, a subgraph indexer, an API, and a web client. Consistent with the Limitations, this is an \emph{unaudited reference implementation} intended to demonstrate that the primitives are buildable and internally consistent; it is not a production or audited deployment, and it does not establish regulatory status or investor demand.
+
+In line with the conditional-liquidity thesis, liquidity is realized as \textbf{peer-to-peer intent matching} rather than a funded vault: holders post discount-to-NAV exit intents and ownership-backed loan intents, which are matched against counterparties on-chain, with the NAV oracle as the shared price reference. The listings below are condensed extracts; full sources and the test suite are in the Settley implementation repository (\texttt{<repository>}).
+
+\subsection{NAV Oracle (Section~\ref{sec:nav})}
+A governed, per-asset oracle publishes episodic NAV with a document hash and timestamp; staleness is binary --- a NAV is valid only inside its validity window, after which NAV-relative pricing freezes.
+
+\begin{lstlisting}[caption={NavOracle.sol --- governed publication and binary staleness}]
+function publishNav(address asset, uint256 value, bytes32 docHash)
+    external onlyRole(APPRAISER_ROLE)
+{
+    if (value == 0) revert InvalidValue();
+    _nav[asset] = NavData(value, uint64(block.timestamp), docHash);
+    emit NavPublished(asset, value, uint64(block.timestamp), docHash);
+}
+
+function isValid(address asset) public view returns (bool) {
+    NavData storage d = _nav[asset];
+    if (d.value == 0 || d.publishedAt == 0) return false;
+    return block.timestamp <= d.publishedAt + validityPeriod(asset);
+}
+\end{lstlisting}
+
+\subsection{Discounted Exit Pricing (Section~\ref{sec:engine})}
+The Exit Price relation $\text{Exit Price}_i = \text{NAV}_i \times (1 - d_i)$ is enforced at settlement; a stale NAV reverts, freezing the trade.
+
+\begin{lstlisting}[caption={Orderbook.sol --- discount-to-NAV settlement price}]
+function _navDiscountPrice(address asset, uint256 discountBps)
+    internal view returns (uint256)
+{
+    (uint256 nav, , bool valid) = INavOracle(navOracle).getNav(asset);
+    if (!valid) revert NavInvalid();          // freeze when NAV is stale
+    return (nav * (BPS - discountBps)) / BPS;  // Exit Price = NAV * (1 - d)
+}
+\end{lstlisting}
+
+\subsection{Ownership-Backed Lending (Sections~\ref{sec:engine},~\ref{sec:pathway2})}
+The Advance relation $\text{Advance}_i = \text{NAV}_i \times LTV_i$ is computed from the collateral's NAV. Loans are matched peer-to-peer: a lender's offered terms must \emph{dominate} the borrower's request on LTV, rate, and liquidation price. Default --- NAV at or below the liquidation price, or maturity reached --- transfers the collateral to the lender.
+
+\begin{lstlisting}[caption={LoanBook.sol --- advance, dominance match, and liquidation trigger}]
+function _principal(address asset, uint256 collateral, uint256 ltvBps)
+    internal view returns (uint256)
+{
+    (uint256 nav, , bool valid) = INavOracle(navOracle).getNav(asset);
+    if (!valid) revert NavInvalid();
+    return (collateral * nav * ltvBps) / (BPS * 1e18); // Advance = NAV * LTV
+}
+
+// lender's offer must be acceptable to the borrower on every term
+if (lend.ltvBps   < borrow.minLTVBps)   revert DominanceNotMet();
+if (lend.rateBps  > borrow.maxRateBps)  revert DominanceNotMet();
+if (lend.liqPrice > borrow.maxLiqPrice) revert DominanceNotMet();
+
+function _liquidatable(Loan storage loan) internal view returns (bool) {
+    if (block.timestamp >= loan.maturity) return true;       // matured
+    (uint256 nav, , bool valid) = INavOracle(navOracle).getNav(loan.assetToken);
+    return valid && nav <= loan.liqPrice;                    // price breach
+}
+\end{lstlisting}
+
+\subsection{Compliance-Embedded Transfer (Section~\ref{sec:compliance})}
+Every transfer verifies the recipient holds the market's soulbound eligibility credential (KYC/AML + market criteria); the same credential gates who may receive collateral on liquidation.
+
+\begin{lstlisting}[caption={PropertyToken.sol --- credential check on every transfer}]
+function _update(address from, address to, uint256 value) internal override {
+    if (from != address(0) && !_whitelisted(to)) {
+        if (eligibilityNFT.balanceOf(to) == 0) revert RecipientNotEligible(to);
+    }
+    // ... snapshot + transfer ...
+}
+\end{lstlisting}
+
+\subsection{Recovery and Wind-Down (Section~\ref{sec:recovery})}
+Wind-down freezes the token, snapshots holdings, escrows the final proceeds, and lets holders claim pro-rata; rental income is distributed by the same snapshot-and-claim mechanism.
+
+\begin{lstlisting}[caption={WindDown.sol --- freeze, snapshot, escrow final proceeds}]
+function initiate(address asset, address paymentToken, uint256 proceeds)
+    external onlyOwner
+{
+    IWindDownToken(asset).pause();                          // freeze transfers
+    uint256 snapshotId = IWindDownToken(asset).snapshot();  // freeze holdings
+    windDowns[asset] = Record(paymentToken, snapshotId, proceeds, true);
+    IERC20(paymentToken).safeTransferFrom(msg.sender, address(this), proceeds);
+}
+\end{lstlisting}
+
+\subsection{Governance (Section~\ref{sec:governance})}
+Privileged actions --- rotating the valuation agent, changing parameters, triggering wind-down --- execute only after a public delay through an OpenZeppelin \texttt{TimelockController}.
+
+\begin{lstlisting}[caption={SettleyTimelock.sol --- timelocked governance}]
+contract SettleyTimelock is TimelockController {
+    constructor(uint256 minDelay, address[] memory proposers,
+                address[] memory executors, address admin)
+        TimelockController(minDelay, proposers, executors, admin) {}
+}
+\end{lstlisting}
+
+\subsection{Test Coverage}
+The reference implementation ships with an automated test suite --- 147 contract tests plus SDK, keeper, and API suites --- exercising NAV publication and staleness, discount-to-NAV settlement, dominance-matched lending, liquidation by price breach and by maturity, snapshot distributions, wind-down, and timelocked governance.
 
 \begin{thebibliography}{99}
 
